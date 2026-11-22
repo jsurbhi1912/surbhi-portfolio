@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Case Management Agent · Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain made case management AI-first in Dynamics 365, from vision video to general availability.">
+  <meta name="theme-color" content="#e0e8ef">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="sky-morning">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Surbhi Jain, back to the journey">
+      <svg class="glyph" aria-hidden="true"><use href="#g-summit"/></svg>
+      <span>Surbhi Jain</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a class="pill" href="work.html">Work</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <span class="cs-beam" aria-hidden="true"></span>
+      <svg class="cs-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="art-walker">
+            <path class="w-scarf" pathLength="100" d="M0-27c-8-4-14 3-24 0s-16 4-26 1-14 3-22 1"/>
+            <path class="w-robe" d="M-7.5 0C-6-9-4.5-18-3-26h6c1.5 8 3 17 4.5 26z"/>
+            <path class="w-trim" d="M-6.8-3.4h13.6"/>
+            <path class="w-hood" d="M-4.2-24.5 0-37l4.2 12.5z"/>
+          </g>
+        </defs>
+        <path class="mount" d="M620 300 760 220 850 190 930 150 982 122 1004 108 1026 122 1080 160 1160 196 1260 240 1420 300z"/>
+        <path class="mount-lit" d="M620 300 760 220 850 190 930 150 982 122 1004 108 994 150 966 196 930 240 900 300z"/>
+        <path class="cap" d="M982 122 1004 108 1026 122 1015 125 1006 119 997 126z"/>
+        <path class="dune-3" d="M0 268C180 250 330 238 520 256S820 276 1000 252 1300 232 1460 248 1560 256 1600 252V400H0z"/>
+        <path class="dune-2" d="M0 300C140 276 300 270 430 288S700 312 860 286 1120 262 1300 282 1520 300 1600 290V400H0z"/>
+        <path class="dune-1" d="M0 330C160 300 320 300 470 322S760 350 900 318 1180 290 1330 312 1520 336 1600 318V400H0z"/>
+        <path class="ground" d="M0 372Q800 330 1600 368V400H0z"/>
+        <use class="companion" href="#art-walker" transform="translate(890 352) scale(1.08)"/>
+        <use class="traveler" href="#art-walker" transform="translate(928 352) scale(1.2)"/>
+      </svg>
+      <div class="wrap cs-hero-inner">
+        <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+        <p class="chapter"><svg class="glyph" aria-hidden="true"><use href="#g-flight"/></svg>Case study 02 of 06 · 0 → 1 · GA</p>
+        <h1>Case Management Agent</h1>
+        <p class="lede">Support agents spent minutes on every case typing details that were already in the customer's email or chat. In 2023, when the industry was only beginning to build autonomous agents, I reframed case handling as AI-first, won leadership buy-in with a vision video, and led design of one of the first autonomous agents in Dynamics 365 Customer Service through general availability.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-facts">
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Design owner</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2023 – Oct 2025</dd></div>
+        <div><dt>Team</dt><dd>Product managers, engineering, research, content design, legal, platform design and partner agent teams</dd></div>
+        <div><dt>Status</dt><dd>Generally available, Oct 2025</dd></div>
+      </dl>
+      
+      <p class="privacy-note"><b>A note on confidentiality.</b> Case Management Agent is publicly available, but internal data, people and plans are left out, and visuals are recreated. The focus here is the craft and the thinking, and I'm happy to go deeper in conversation.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="visual v-cma cs-visual reveal"><div class="mock">Illustrative: the agent fills in a case from an email<small>Recreated with sample data</small></div></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <nav class="cs-nav" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul class="cs-toc">
+          <li><a href="#challenge">Challenge</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#iterations">Iterations</a></li>
+          <li><a href="#channels">Chat and email</a></li>
+          <li><a href="#details">Trust details</a></li>
+          <li><a href="#ecosystem">One agent system</a></li>
+          <li><a href="#impact">Outcomes</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ul>
+      </nav>
+
+      <article class="cs-content">
+        <h2 id="challenge">The challenge</h2>
+        
+        
+        <p>Case management is the core of a support agent's day. Every new case meant reading an email or chat, then copying customer, product and issue details into a long form. My time studies of case handling showed that this busywork took a real share of every case: writing a title, hunting for the right product, and re-reading what the customer had already sent. In research, people described typing the same information into several fields, again and again.</p>
+        <p>For the business, case handling was one of the biggest opportunities to make support faster and less costly.</p>
+        <p>It was late 2023, and the industry was only starting to build autonomous agents. There were no established patterns for an AI that acts on its own inside a business app, and Case Management Agent would be one of the first in Dynamics 365 Customer Service. It had visibility at the most senior levels of leadership, so every iteration needed to be fast and every detail needed to be right.</p>
+        
+
+        <h2 id="vision">Making the future visible</h2>
+        <p>I proposed turning Case into an <strong>AI-first charter</strong>: instead of agents filling forms, an agent fills them, creates the case and keeps it up to date, and the person reviews.</p>
+        <div class="decision">
+          <b>Key move: a vision video instead of a spec</b>
+          
+          <p>Through daily brainstorms with PM and engineering, I designed the UX for every scenario in an AI-first case vision, from triaging incoming work to filling in the form, in two weeks, reworking it after each leadership review. I then turned the Figma prototypes into a vision video in a day. It was shown at a leadership review, landed well with senior leaders, and helped align everyone on the direction.</p>
+        </div>
+        <p>The video did something a spec couldn't: it let everyone see the same future before a line of production code existed, and it set the pace for how fast the team would iterate.</p>
+        
+        <div class="visual v-cma inline-visual"><div class="mock">Illustrative: storyboard frames from the vision<small>Recreated sketches</small></div></div>
+
+        <h2 id="iterations">Finding the right amount of autonomy</h2>
+        
+        <p>I ran case handling time studies with support teams, and a usability study with a user researcher. They showed where agents lost time and where they needed to stay in control. Agents expected the basics, like the customer's name, to be filled in already instead of searched for.</p>
+        <p>The hardest question was not <em>what</em> the agent could do, but <em>when it should act on its own</em>. The design evolved through fast rounds of leadership reviews:</p>
+        <ol>
+          <li><strong>Always-on autonomy.</strong> The first concept kept the case updated as every message came in. Reviews surfaced real problems: it fought with the person's own edits, it was hard to tell what AI had changed, and calling a model on every message was costly. We agreed on one principle: <em>once a person is working in the case, the person controls the form and the agent suggests.</em></li>
+          <li><strong>Autonomy at the right moments.</strong> The agent creates the case at handoff, enriches it at wrap-up, and updates it when the person asks. This cut compute cost and kept people in charge. I moved to native platform controls and reworked unclear labels such as "Refresh."</li>
+          <li><strong>Respecting human edits.</strong> Fields a person edited are locked from later AI updates, and a banner lists exactly which fields the agent changed.</li>
+          <li><strong>One agent, assistive to autonomous.</strong> Assisted form fill and autonomous creation and updates merged into a single Case Management Agent, with one set of admin settings that covers both.</li>
+        </ol>
+        <div class="decision">
+          <b>Decision: collapse now, dismiss later</b>
+          
+          <p>A senior leader felt the always-visible AI section on the form looked heavy. Letting people dismiss it would have hidden the only record of what AI had changed. After two design reviews, I shipped collapse and expand first, kept the legal text visible even when collapsed, and deferred dismissal until field-level AI indicators existed.</p>
+        </div>
+        <div class="decision">
+          <b>Decision: keep autonomy, add guardrails</b>
+          
+          <p>Late in the project, there was a push to scale back to assisted form fill only. I documented the tradeoff: what we would lose, and the questions it would still leave open. With our legal partners, we agreed on a guardrail model that kept autonomy and met the bar for release: admins opt in per channel and choose the fields, every AI change is in the audit history with old value, new value and time, and the person is notified.</p>
+        </div>
+        <div class="visual v-cma inline-visual"><div class="mock">Illustrative: always-on → triggered → human edits respected<small>Recreated wireframes</small></div></div>
+
+        <h2 id="channels">Two channels, one agent</h2>
+        <p>In 2025 I designed autonomous case management for live chat and email together. Each channel had its own natural trigger, but I wanted support agents and admins to learn one model, not two.</p>
+        <div class="detail-grid">
+          <div><b>Live chat</b><p>The agent creates the case when a person accepts the chat, but only once there is enough context, so it never makes a low-quality record. At wrap-up it updates the case, or creates it if it didn't exist yet, and posts the conversation summary as a note. "Update from conversation" moved from a temporary banner to the AI toolbar so it survived refreshes and reopened cases.</p></div>
+          <div><b>Email</b><p>Customers already created cases from email with automatic record creation (ARC), so I didn't make them rebuild it. ARC still creates the case, and the agent fills it in from the email in the background and keeps it current as replies arrive. By default it doesn't overwrite fields that already have values.</p></div>
+        </div>
+        <div class="decision">
+          <b>Decision: one set of prediction rules for every channel</b>
+          <p>Admins set rules once and they apply to cases from both conversations and email. Rules are ordered and conditional. For example, when the category is "Product defect", also predict product, priority and serial number. Field descriptions in a "Use when / Not for" format help the agent tell similar categories apart. Creation and updates can be turned on separately, and the same AI toolbar pill, audit history and feedback show every change in both channels.</p>
+        </div>
+        
+        <p>Feedback from the public preview shaped the next iterations. We prioritized reliability where it mattered most, and leaned into the configuration options people were most excited about.</p>
+
+        <h2 id="details">The details that build trust</h2>
+        <p>People only use AI when they trust what it shows them. I worked closely with legal, content design and accessibility partners, and many of the decisions that mattered most were small ones:</p>
+        <div class="detail-grid">
+          <div><b>A disclaimer you can't lose</b><p>The preview disclaimer is a legal requirement, so it can't be dismissed. When the section collapses, it keeps the line "AI-generated content may be incorrect."</p></div>
+          <div><b>The preview-terms link stays</b><p>"See preview terms" is required for preview features. We caught a build that had dropped it and fixed it before release.</p></div>
+          <div><b>Words over shimmer</b><p>Content from AI is labeled "AI-generated" in text. The shimmer animation is only a secondary cue, so the meaning doesn't depend on seeing motion.</p></div>
+          <div><b>Fewer, better disclaimers</b><p>With content design and legal, we replaced repetitive disclaimers with one clear notice up front. The approach went on to update AI disclaimer guidance across other products.</p></div>
+          <div><b>Every AI change is traceable</b><p>Field indicators, source pills that show where a value came from, and audit history. Identifying AI-updated fields was a release requirement, and this met it.</p></div>
+          <div><b>Accessible live updates</b><p>Fields that update while a conversation is live were reviewed for screen reader announcements and focus, so the form never moves under a person's cursor.</p></div>
+        </div>
+        <div class="visual v-cma inline-visual"><div class="mock">Illustrative: AI change indicators, source pills and a collapsed disclaimer<small>Recreated detail crops</small></div></div>
+
+        <h2 id="ecosystem">One system of agents, not a pile of Copilot icons</h2>
+        
+        <p>Case Management Agent was never going to run alone. Other service agents were being built at the same time, and early on I flagged the need for a shared UX framework across them. Without one, a support agent would see a lot of Copilot icons appearing with different context, different data and different patterns, and that would erode trust in all of them.</p>
+        <div class="decision">
+          <b>Key move: a cross-team alignment workshop</b>
+          
+          <p>I ran the first design alignment workshop for autonomous agents, with design, PM and responsible AI partners. We walked through a support agent's full day with several agents working at once, using pilot feedback and usability research, and applied the human-AI experience (HAX) and responsible AI guidelines. We came out with shared patterns for how agents announce their work, where people stay in control, and how to stop AI surfaces from competing.</p>
+        </div>
+        
+        
+        <ul>
+          <li><strong>Platform co-design:</strong> when an upcoming platform change affected our experience, I raised it early and pushed for joint design with the platform team. Agent messages moved into a shared AI toolbar, with autonomous changes shown differently from suggestions.</li>
+          <li><strong>Agent oversight:</strong> I wrote a one-page proposal on how admins should oversee what agents do, which fed into longer-term planning.</li>
+          <li><strong>Beyond one product:</strong> I shared the same agent patterns with a sister product team, so both products would feel consistent.</li>
+        </ul>
+        
+        <p>Today Case Management Agent ships next to the Customer Intent Agent and the Customer Knowledge Management Agent as one set of autonomous service agents.</p>
+
+        <h2 id="impact">Outcomes</h2>
+        <div class="big-metrics">
+          <div><b>Apr 2025</b><span>public preview</span></div>
+          <div><b>Oct 2025</b><span>general availability</span></div>
+          <div><b>4</b><span>channels covered: chat, voice, email and social</span></div>
+          
+        </div>
+        
+        <ul>
+          <li>Grew from case creation in chat and email to the full case lifecycle: create, update, resolve, follow up and close.</li>
+          <li>Featured in Satya Nadella's keynote in London, and demoed at Microsoft Ignite 2025, where the agent closed a customer's issue end to end.</li>
+          
+          <li>Field descriptions, an admin setting that lets each business explain its own fields to the agent, turned out to matter as much as the model. Small settings like this decide whether people trust what an agent fills in.</li>
+          <li>The trust patterns, like traceable AI changes and respected human edits, were shared with the agent teams building alongside it.</li>
+        </ul>
+        
+        <p class="source-note">Product usage data isn't shared here. Dates and capabilities are from the public <a href="https://learn.microsoft.com/en-us/dynamics365/release-plan/2025wave2/service/dynamics365-customer-service/automate-case-lifecycle-tasks-case-management-agent" target="_blank" rel="noopener">Microsoft release plan</a> and <a href="https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2025/08/14/empowering-frontier-firms-with-the-case-management-agent/" target="_blank" rel="noopener">Dynamics 365 blog</a>.</p>
+
+        <h2 id="learned">What I learned</h2>
+        <p>A strong vision earns investment, but it only ships with steady alignment. Product managers changed during the project, so I started holding retrospectives and keeping a decision log. When a senior partner raised concerns about the design, the log let us go back to what we had decided and why.</p>
+        <p>In a space with no established patterns, trust comes from the details: a disclaimer that stays, a field that remembers a person edited it, and a change you can trace. Getting those right, and getting every agent to follow them, mattered as much as the vision.</p>
+      </article>
+    </div>
+
+    <nav class="wrap next-cs" aria-label="Next case study">
+      <a class="sky-noon" href="agent-workspace.html">
+        <small><svg class="glyph" aria-hidden="true"><use href="#g-wave"/></svg>Continue the journey · Case study 03 of 06</small>
+        <h3>A calmer agent workspace →</h3>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="index.html">The journey</a></li>
+        <li><a href="work.html">All work</a></li>
+        <li><a href="mailto:jsurbhi111@gmail.com">Write to me</a></li>
+        <li><a href="https://www.linkedin.com/in/jsurbhi111" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p>© 2026 Surbhi Jain · Designed and built in code with VS Code and GitHub Copilot.</p>
+      <p class="tribute">A portfolio concept inspired by <cite>Journey</cite> by thatgamecompany. A fan tribute, not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="g-summit" viewBox="0 0 24 24"><path d="M3 20L12 7l9 13z"/><path d="M12 2.5V5"/><path d="M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/></symbol>
+    <symbol id="g-flight" viewBox="0 0 24 24"><path d="M4 14.5l8-6 8 6"/><path d="M7.5 18.5l4.5-3.4 4.5 3.4"/></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><path d="M3 14.5c3 0 3-5 6-5s3 5 6 5 3-5 6-5"/><path d="M5 18.5h14"/></symbol>
+  </svg>
+
+  <script src="case.js" defer></script>
+</body>
+</html>

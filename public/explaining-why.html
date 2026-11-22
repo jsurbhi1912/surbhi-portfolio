@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Explaining “why” with AI · Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain turned several separate AI answers to “why did this happen?” into one answer system for contact center supervisors: structure, response types, evidence and research.">
+  <meta name="theme-color" content="#ebdde7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="sky-dawn">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Surbhi Jain, back to the journey">
+      <svg class="glyph" aria-hidden="true"><use href="#g-summit"/></svg>
+      <span>Surbhi Jain</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a class="pill" href="work.html">Work</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <span class="cs-beam" aria-hidden="true"></span>
+      <svg class="cs-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="art-walker">
+            <path class="w-scarf" pathLength="100" d="M0-27c-8-4-14 3-24 0s-16 4-26 1-14 3-22 1"/>
+            <path class="w-robe" d="M-7.5 0C-6-9-4.5-18-3-26h6c1.5 8 3 17 4.5 26z"/>
+            <path class="w-trim" d="M-6.8-3.4h13.6"/>
+            <path class="w-hood" d="M-4.2-24.5 0-37l4.2 12.5z"/>
+          </g>
+        </defs>
+        <path class="mount" d="M620 300 760 220 850 190 930 150 982 122 1004 108 1026 122 1080 160 1160 196 1260 240 1420 300z"/>
+        <path class="mount-lit" d="M620 300 760 220 850 190 930 150 982 122 1004 108 994 150 966 196 930 240 900 300z"/>
+        <path class="cap" d="M982 122 1004 108 1026 122 1015 125 1006 119 997 126z"/>
+        <path class="dune-3" d="M0 268C180 250 330 238 520 256S820 276 1000 252 1300 232 1460 248 1560 256 1600 252V400H0z"/>
+        <path class="dune-2" d="M0 300C140 276 300 270 430 288S700 312 860 286 1120 262 1300 282 1520 300 1600 290V400H0z"/>
+        <path class="dune-1" d="M0 330C160 300 320 300 470 322S760 350 900 318 1180 290 1330 312 1520 336 1600 318V400H0z"/>
+        <path class="ground" d="M0 372Q800 330 1600 368V400H0z"/>
+        <use class="companion" href="#art-walker" transform="translate(858 352) scale(1.08)"/>
+        <use class="traveler" href="#art-walker" transform="translate(896 352) scale(1.2)"/>
+      </svg>
+      <div class="wrap cs-hero-inner">
+        <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+        <p class="chapter"><svg class="glyph" aria-hidden="true"><use href="#g-deep"/></svg>Case study 01 of 06 · Cross-team AI system</p>
+        <h1>Explaining “why” with AI</h1>
+        <p class="lede">Several teams were each building their own AI answer to “why did this happen?”, on different data and for different surfaces. I turned them into one answer system, with a shared structure, response types and evidence model, so supervisors get the same trustworthy shape of answer wherever they ask.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-facts">
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Design lead</dd></div>
+        <div><dt>Timeline</dt><dd>2026 – present</dd></div>
+        <div><dt>Team</dt><dd>Product managers, engineering, data science and research</dd></div>
+        <div><dt>Status</dt><dd>Ongoing. Details generalized</dd></div>
+      </dl>
+      <p class="privacy-note"><b>A note on confidentiality.</b> Product names, data, people and visuals are generalized or recreated. The focus here is the craft and the thinking, and I'm happy to go deeper in conversation.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="visual v-diag cs-visual reveal"><div class="mock">Illustrative: a verdict-first answer, built from the shared anatomy<small>Recreated with sample data</small></div></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <nav class="cs-nav" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul class="cs-toc">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#system">One system</a></li>
+          <li><a href="#anatomy">Answer anatomy</a></li>
+          <li><a href="#skills">Across AI skills</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#impact">Outcomes</a></li>
+          <li><a href="#learned">What I learned</a></li>
+        </ul>
+      </nav>
+
+      <article class="cs-content">
+        <h2 id="problem">The problem</h2>
+        <p>Contact center supervisors could see that something had gone wrong, but not why. A conversation failed, a queue backed up, or a self-service AI agent started resolving fewer customer issues. Before they could investigate, they were collecting examples from their team and digging through logs. Raw telemetry was too technical to answer the one question they actually had: is this a technical problem, or something my team needs to fix?</p>
+        <p>The bigger problem was fragmentation. Answers to “why” were starting to appear in several places: a supervisor dashboard, a chat pane, historical reporting and analytics for self-service AI agents. Different teams were building them on different data. Without a shared approach, supervisors would get a different kind of answer every time they asked.</p>
+
+        <h2 id="system">From features to one system</h2>
+        <p>I led design for the supervisor-facing diagnostics work: a dashboard, a conversation timeline, conversational diagnosis and, later, queue backlogs. Rather than design each one separately, I reframed the work as <strong>one way of answering why, wherever a supervisor asks it</strong>, and took that framing to a design leadership review as a system spanning dashboard and chat, conversation and queue, several surfaces and several personas.</p>
+        <p>The work crossed several product managers, engineering, data science and research, and drew on several technical data sources. A few principles held it together:</p>
+        <div class="decision">
+          <b>The real output is the content</b>
+          <p>Instead of writing an ideal answer and asking engineering to match it, I designed from what the development build actually returned. Every sentence on screen had to trace back to real data. The first engineering answer was long and machine-shaped, with system IDs, raw timestamps, all-caps values and a repeated disclaimer. I restructured it to about a third of the length by default, kept everything required, and moved the rest behind progressive disclosure.</p>
+        </div>
+        <div class="decision">
+          <b>Code calculates, AI explains, the screen presents</b>
+          <p>Numbers, scores, counts and IDs come from code as structured data, and the AI only writes the plain-language explanation. That keeps values stable from one AI run to the next, and lets the UI show score bands, rows and drill-downs instead of numbers buried in prose.</p>
+        </div>
+        <div class="decision">
+          <b>Prefill, never send</b>
+          <p>I explored auto-submitting “Analyze this conversation”. When our PM pointed out that every AI run has a real cost for the customer, we reversed it. The prompt is prefilled and the supervisor chooses to send it. A first-run explanation and reusing the previous answer also avoid paying twice for the same diagnosis.</p>
+        </div>
+        <p>I also mapped failure and recovery states early: network and service errors, timeouts, missing or out-of-range data, permissions, duplicate submissions and usage limits. Designing them up front gave the honest answer, “I can't tell you yet, and here's why”, a place in the system from day one.</p>
+        <div class="visual v-diag inline-visual"><div class="mock">Illustrative: a machine-shaped answer vs a verdict-first answer<small>Recreated with sample content</small></div></div>
+
+        <h2 id="anatomy">One answer anatomy, many response types</h2>
+        <p>At its simplest, every answer follows the same order: <strong>verdict, what happened, why it happened, suggested actions</strong>. Underneath, I defined a nine-slot anatomy that each surface fills with its own content:</p>
+        <ol>
+          <li>Label and scope</li>
+          <li>Status badges</li>
+          <li>Verdict</li>
+          <li>Causes</li>
+          <li>What was checked, and caveats</li>
+          <li>What to do</li>
+          <li>Supporting evidence</li>
+          <li>Actions</li>
+          <li>References</li>
+        </ol>
+        <p>Then I classified questions by which slots they need, instead of designing a layout per prompt. Consistent structure doesn't mean every answer is the same length.</p>
+        <div class="detail-grid">
+          <div><b>Overview</b><p>KPI or quality overview, and strongest or weakest indicators. A verdict with the drivers ranked.</p></div>
+          <div><b>Lists</b><p>"Which conversations scored lowest?" gets a verdict and a ranked list, not an artificial three-section answer.</p></div>
+          <div><b>Single diagnosis</b><p>One conversation or queue explained end to end. The only type that uses every section.</p></div>
+          <div><b>Improvement</b><p>"Why did deflection drop and how do I fix it?" Weakest drivers first, then prioritized actions.</p></div>
+        </div>
+        <p>Framing rules applied across all of them: answer first, verdict before explanation, healthy states stay quiet, names instead of system IDs, local readable times instead of UTC, and no all-caps system values.</p>
+        <p>To test the system, I applied it to queue backlog diagnostics. It fit the same anatomy without needing a new layout.</p>
+
+        <h2 id="skills">Carrying it across AI skills</h2>
+        <p>Supervisors of self-service AI agents had the same gap: they could see that resolution or quality had changed, but not why, or what to change. My first proposal was one agent with one answer format. The product team clarified that these would stay separate AI skills, each on its own data source.</p>
+        <div class="decision">
+          <b>Decision: separate skills, shared answer pattern</b>
+          <p>If consistency couldn't come from a single agent, it had to come from the answer itself. I reframed the strategy the same day: each skill keeps its own data and content, but fills the same answer slots. “Causes” in one skill become rubric explanations in another; “key moments” become transcript moments, trends or sample conversations.</p>
+        </div>
+        <p>The first output from data science was long and dense. I restructured it into verdict, why and next step, and stress-tested the pattern against realistic sample data, including agents where only a small share of conversations had quality scores. That made a clear “not enough data” state necessary, rather than silently hiding a section.</p>
+        <ul>
+          <li><strong>Agent, not representative.</strong> These answers were about the AI agent's performance, not a person's, so recommending that a supervisor “coach a rep” was wrong. Suggestions now describe changes to the AI agent's topics, instructions and configuration, and its configuration became part of the evidence.</li>
+          <li><strong>A data contract, not just a design.</strong> I worked with data science and the PM to define what the AI layer must return as structured data, such as trends, time ranges, conversation names and configuration. The contract also set a realistic first scope.</li>
+          <li><strong>Evidence on demand.</strong> Existing conversation summary and transcript views become the evidence layer, instead of being duplicated inside the chat.</li>
+          <li><strong>Designing in the repo.</strong> I refined the priority designs directly in the product codebase, so engineering reviewed working UI, not static frames.</li>
+        </ul>
+        <p>In a design review, product leadership challenged whether quality scores alone really explain why an AI agent fails to resolve an issue. That challenge kept the work honest about correlation versus cause. The team then proposed adding resolution data, transcripts and configuration to the “why it happened” section. They extended the structure rather than replacing it, which was the clearest sign the answer contract was working.</p>
+        <div class="visual v-diag inline-visual"><div class="mock">Illustrative: one answer family across question types<small>Recreated with sample data</small></div></div>
+
+        <h2 id="research">Research as a loop, not a gate</h2>
+        <p>With a user researcher, I tested two conversation timeline concepts with a panel of supervisors: one centered on the first failure, and one on a shared time axis that showed real gaps and waits. Most preferred the shared axis for daily troubleshooting, but with a small sample we treated that as directional, not statistical. The more important finding wasn't which layout won.</p>
+        <p>Supervisors told us that low-level system events would lose them and their teams. The real problem was persona fit, not timeline layout. So I designed a supervisor layer with plain-language event names, technical detail on demand, and a clear split between technical issues and process issues. It matched how supervisors wanted to brief their teams: here's what isn't yours to worry about, and here's what we need to fix.</p>
+        <p>We then set up an ongoing loop with the PM: a short walkthrough, a quick form and a five-minute discussion with real supervisors, one question per round. Decision rules were agreed before we looked at results, participants heard “you said X, so we did Y”, and we wrote down each study's limits, like self-selection and position bias, instead of overstating small samples.</p>
+
+        <h2 id="impact">Outcomes</h2>
+        <div class="big-metrics">
+          <div><b>~67%</b><span>shorter default answer, with nothing required lost</span></div>
+          <div><b>1</b><span>answer pattern shared by separate AI skills on different data</span></div>
+          <div><b>20</b><span>answer states reviewable in one working prototype</span></div>
+        </div>
+        <ul>
+          <li>The pattern held up on <strong>queue-level problems</strong> without a new layout, and carried across <strong>separate AI skills</strong>, where product and data science shaped their data contract and first scope around it.</li>
+          <li>Developers built from my prototype, and the team reviews every answer state in one place.</li>
+          <li>The answer contract is written so a new surface or persona can adopt it without starting over.</li>
+        </ul>
+        <p class="source-note">Product metrics and plans aren't shared here. These outcomes describe the design work itself.</p>
+
+        <h2 id="learned">What I learned</h2>
+        <p>When several teams build AI answers on different data, visual consistency can't come from one agent or one UI. It has to live in the answer itself: what it says first, what it's allowed to claim, and how you get from a verdict to the evidence. The most useful thing I did as design lead was write that contract down, test it with supervisors, and keep it grounded in what the system actually returns.</p>
+      </article>
+    </div>
+
+    <nav class="wrap next-cs" aria-label="Next case study">
+      <a class="sky-morning" href="case-management-agent.html">
+        <small><svg class="glyph" aria-hidden="true"><use href="#g-flight"/></svg>Continue the journey · Case study 02 of 06</small>
+        <h3>Case Management Agent →</h3>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="index.html">The journey</a></li>
+        <li><a href="work.html">All work</a></li>
+        <li><a href="mailto:jsurbhi111@gmail.com">Write to me</a></li>
+        <li><a href="https://www.linkedin.com/in/jsurbhi111" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p>© 2026 Surbhi Jain · Designed and built in code with VS Code and GitHub Copilot.</p>
+      <p class="tribute">A portfolio concept inspired by <cite>Journey</cite> by thatgamecompany. A fan tribute, not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="g-summit" viewBox="0 0 24 24"><path d="M3 20L12 7l9 13z"/><path d="M12 2.5V5"/><path d="M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/></symbol>
+    <symbol id="g-deep" viewBox="0 0 24 24"><path d="M9 4h6M12 4v3"/><path d="M8 7h8l-1 10H9z"/><circle cx="12" cy="12" r="1.6"/><path d="M10 20h4"/></symbol>
+    <symbol id="g-flight" viewBox="0 0 24 24"><path d="M4 14.5l8-6 8 6"/><path d="M7.5 18.5l4.5-3.4 4.5 3.4"/></symbol>
+  </svg>
+
+  <script src="case.js" defer></script>
+</body>
+</html>

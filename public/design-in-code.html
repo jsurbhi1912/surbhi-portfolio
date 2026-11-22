@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Designing in code, and agentic patterns · Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain moved her design team to prototyping in code and founded a v-team for agentic design patterns.">
+  <meta name="theme-color" content="#dbd5e9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="sky-dusk">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Surbhi Jain, back to the journey">
+      <svg class="glyph" aria-hidden="true"><use href="#g-summit"/></svg>
+      <span>Surbhi Jain</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a class="pill" href="work.html">Work</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <span class="cs-beam" aria-hidden="true"></span>
+      <svg class="cs-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="art-walker">
+            <path class="w-scarf" pathLength="100" d="M0-27c-8-4-14 3-24 0s-16 4-26 1-14 3-22 1"/>
+            <path class="w-robe" d="M-7.5 0C-6-9-4.5-18-3-26h6c1.5 8 3 17 4.5 26z"/>
+            <path class="w-trim" d="M-6.8-3.4h13.6"/>
+            <path class="w-hood" d="M-4.2-24.5 0-37l4.2 12.5z"/>
+          </g>
+        </defs>
+        <path class="mount" d="M620 300 760 220 850 190 930 150 982 122 1004 108 1026 122 1080 160 1160 196 1260 240 1420 300z"/>
+        <path class="mount-lit" d="M620 300 760 220 850 190 930 150 982 122 1004 108 994 150 966 196 930 240 900 300z"/>
+        <path class="cap" d="M982 122 1004 108 1026 122 1015 125 1006 119 997 126z"/>
+        <path class="dune-3" d="M0 268C180 250 330 238 520 256S820 276 1000 252 1300 232 1460 248 1560 256 1600 252V400H0z"/>
+        <path class="dune-2" d="M0 300C140 276 300 270 430 288S700 312 860 286 1120 262 1300 282 1520 300 1600 290V400H0z"/>
+        <path class="dune-1" d="M0 330C160 300 320 300 470 322S760 350 900 318 1180 290 1330 312 1520 336 1600 318V400H0z"/>
+        <path class="ground" d="M0 372Q800 330 1600 368V400H0z"/>
+        <use class="companion" href="#art-walker" transform="translate(986 352) scale(1.08)"/>
+        <use class="traveler" href="#art-walker" transform="translate(1024 352) scale(1.2)"/>
+      </svg>
+      <div class="wrap cs-hero-inner">
+        <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+        <p class="chapter"><svg class="glyph" aria-hidden="true"><use href="#g-craft"/></svg>Case study 05 of 06 · Org-wide change</p>
+        <h1>Designing in code, and agentic patterns</h1>
+        <p class="lede">Two changes to how our organization designs. I moved prototyping from static mockups to working code, and I founded a v-team that gives every AI agent a shared set of interaction patterns.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-facts">
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Initiator and lead</dd></div>
+        <div><dt>Timeline</dt><dd>2025 – present</dd></div>
+        <div><dt>Team</dt><dd>Designers across contact center agent teams</dd></div>
+        <div><dt>Reach</dt><dd>220+ workshop participants</dd></div>
+      </dl>
+      <p class="privacy-note"><b>A note on confidentiality.</b> Product names, data, people and visuals are generalized or recreated. The focus here is the craft and the thinking, and I'm happy to go deeper in conversation.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="visual v-code cs-visual reveal"><div class="mock">Illustrative: a design workspace in VS Code<small>Recreated with sample files</small></div></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <nav class="cs-nav" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul class="cs-toc">
+          <li><a href="#why">Why code</a></li>
+          <li><a href="#setup">The setup</a></li>
+          <li><a href="#patterns">Agentic patterns</a></li>
+          <li><a href="#impact">Outcomes</a></li>
+        </ul>
+      </nav>
+
+      <article class="cs-content">
+        <h2 id="why">Why design in code</h2>
+        <p>AI products are hard to show in static mockups. Responses change, the AI takes time to work, and interactions branch. Engineers and customers need to try something real.</p>
+        <div class="decision">
+          <b>Key decision: VS Code and Git over prototyping tools</b>
+          <p>I compared Lovable, Figma Make, and VS Code with Git. I chose VS Code, Git and GitHub Copilot, so designers work in the same medium as engineers and prototypes can grow into real features.</p>
+        </div>
+
+        <h2 id="setup">Making it work for designers</h2>
+        <ul>
+          <li>A shared design workspace with design principles built in.</li>
+          <li><strong>Copilot project skills</strong> that teach the AI our components and conventions.</li>
+          <li>A simple Git checklist, so designers can work in the repo without fear.</li>
+          <li>When a repo mishap blocked the team's access, I fixed it and added safeguards.</li>
+        </ul>
+        <p>The result was closer to design and engineering parity in Git than to a faster prototyping trick: designers and developers contribute to the same artifact.</p>
+
+        <h3>Teaching it back: a hands-on workshop</h3>
+        <p>I turned these lessons into <strong>"AI-Native Design: Rethinking the Designer's Pipeline"</strong>, a hands-on workshop I co-hosted with two fellow designers for more than 220 participants. Rather than "type a clever prompt", it showed a complete system:</p>
+        <p><strong>Intent and context → VS Code → AI-assisted building → skills and guardrails → working UI → GitHub collaboration</strong></p>
+        <p>We taught a four-level model, <strong>Prompt → Instructions → Skill → Agent</strong>, and built an accessibility review skill live with the audience. The session started ongoing conversations with other design teams.</p>
+
+        <h2 id="patterns">Agentic patterns v-team</h2>
+        <p>Several agent teams were solving the same agentic UX problems in different ways. I started and lead an <strong>agentic patterns v-team</strong> to fix that, starting from what the simulation research had already proven. With a partner designer, I lead alignment on patterns such as:</p>
+        <ul>
+          <li><strong>Day-zero landing:</strong> clear introductions and starter prompts.</li>
+          <li><strong>Prompt templates and validation:</strong> helping people write instructions the agent can act on.</li>
+          <li><strong>Clarifying questions:</strong> how and when an agent should ask before acting.</li>
+          <li><strong>Slow AI:</strong> progress, stop and resume, so people stay informed and in control while the agent works.</li>
+          <li><strong>Results, run history and saved prompts</strong>, plus multiple processes and entry points.</li>
+        </ul>
+        <div class="visual v-code inline-visual"><div class="mock">Illustrative: examples from the pattern library<small>Recreated wireframes</small></div></div>
+
+        <h2 id="impact">Outcomes</h2>
+        <div class="big-metrics">
+          <div><b>220+</b><span>participants in the AI-native design workshop</span></div>
+          <div><b>12</b><span>agentic patterns defined</span></div>
+          <div><b>4-level</b><span>model taught: prompt, instructions, skill, agent</span></div>
+        </div>
+        <p>The landing, prompt validation and clarifying question patterns are already shared across several agent experiences, and more teams are picking them up. A solution for one product became a shared quality bar for a family of agents. The agent workspace work showed that designing in code can move a product from idea to something people can use much faster.</p>
+        <p>Partners credited the shared VS Code and Git workflow with making the tooling approachable and helping the team adopt new ways of working quickly.</p>
+      </article>
+    </div>
+
+    <nav class="wrap next-cs" aria-label="Next case study">
+      <a class="sky-snow" href="admin-center.html">
+        <small><svg class="glyph" aria-hidden="true"><use href="#g-dawn"/></svg>Continue the journey · Case study 06 of 06</small>
+        <h3>Customer Service admin center →</h3>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="index.html">The journey</a></li>
+        <li><a href="work.html">All work</a></li>
+        <li><a href="mailto:jsurbhi111@gmail.com">Write to me</a></li>
+        <li><a href="https://www.linkedin.com/in/jsurbhi111" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p>© 2026 Surbhi Jain · Designed and built in code with VS Code and GitHub Copilot.</p>
+      <p class="tribute">A portfolio concept inspired by <cite>Journey</cite> by thatgamecompany. A fan tribute, not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="g-summit" viewBox="0 0 24 24"><path d="M3 20L12 7l9 13z"/><path d="M12 2.5V5"/><path d="M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/></symbol>
+    <symbol id="g-craft" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.4 6l-2.8 12"/></symbol>
+    <symbol id="g-dawn" viewBox="0 0 24 24"><path d="M3 17.5h18"/><path d="M7 17.5a5 5 0 0 1 10 0"/><path d="M12 6v2.6M5.6 9.6l1.7 1.7M18.4 9.6l-1.7 1.7"/></symbol>
+  </svg>
+
+  <script src="case.js" defer></script>
+</body>
+</html>

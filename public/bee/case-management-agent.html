@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Management Agent · Surbee</title>
+<meta name="description" content="How Surbhi Jain designed one of the first autonomous agents in Dynamics 365 Customer Service, from vision video to general availability.">
+<script>try{var t=localStorage.getItem('surbee-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';if(localStorage.getItem('surbee-bv')==='1')document.documentElement.classList.add('bv')}catch(e){}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,1&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="surbee.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l1.7 5.1L15 7l-5.3 1.9L8 14l-1.7-5.1L1 7l5.3-1.9z"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="chevup" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 10l4-4 4 4"/></symbol>
+  <symbol id="lock" viewBox="0 0 16 16"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h1v7H4V7zm1.5 0h3V5a1.5 1.5 0 0 0-3 0z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="index.html" aria-label="Surbee, home">sur<span class="b">b<span class="wings" aria-hidden="true"><i></i><i></i></span></span>ee</a>
+    <ul class="nav-links">
+      <li><a href="index.html#hive">The Hive</a></li>
+      <li><a href="index.html#flight">Flight log</a></li>
+      <li><a href="index.html#buzz">Buzz me</a></li>
+    </ul>
+    <div class="nav-ctrl">
+      <button class="bv-toggle" data-bv-toggle aria-pressed="false" title="Bee vision shows the design notes behind the work (press B)">
+        <span data-bee aria-hidden="true"></span><span class="lbl">Bee vision</span><span class="track" aria-hidden="true"></span>
+      </button>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to Daylight hive (light theme)">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="honeylevel" aria-hidden="true"><i></i></div>
+</header>
+
+<main id="main">
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back eyebrow" href="index.html#hive">← Back to the hive</a>
+      <h1 class="display">Case Management <em class="uv-able">Agent</em></h1>
+      <p class="lede">Support agents spent minutes on every case typing details that were already in the customer's email or chat. In 2023, when the industry was only beginning to build autonomous agents, I reframed case handling as AI-first, won leadership buy-in with a vision video, and led design of one of the first autonomous agents in Dynamics 365 Customer Service through general availability.</p>
+      <dl class="cs-meta">
+        <div><dt class="eyebrow">Role</dt><dd>Design owner</dd></div>
+        <div><dt class="eyebrow">Timeline</dt><dd>Nov 2023 – Oct 2025</dd></div>
+        <div><dt class="eyebrow">Team</dt><dd>Product managers, engineering, research, content design, legal, platform design and partner agent teams</dd></div>
+        <div><dt class="eyebrow">Status</dt><dd>Generally available, Oct 2025</dd></div>
+      </dl>
+      <ul class="toc" aria-label="On this page">
+        <li><a class="chip" href="#challenge">Challenge</a></li>
+        <li><a class="chip" href="#vision">Vision</a></li>
+        <li><a class="chip" href="#iterations">Iterations</a></li>
+        <li><a class="chip" href="#channels">Chat and email</a></li>
+        <li><a class="chip" href="#trust">Trust details</a></li>
+        <li><a class="chip" href="#system">One agent system</a></li>
+        <li><a class="chip" href="#impact">Impact</a></li>
+        <li><a class="chip" href="#learned">What I learned</a></li>
+      </ul>
+      <div class="bv-hint">
+        <p><span class="when-off"><b>Turn on Bee vision</b> to see the design notes on each screen: the decisions, constraints and redlines behind them.</span><span class="when-on"><b>Bee vision is on.</b> Numbered rings mark the decisions on each screen. Press <b>B</b> to turn it off.</span></p>
+        <button class="btn" data-bv-toggle><span class="when-off">Turn on Bee vision</span><span class="when-on">Turn off Bee vision</span></button>
+      </div>
+
+      <figure class="bv-fig side">
+        <div class="mock-wrap">
+          <div class="mock" role="img" aria-label="Illustration: the agent fills in a new case from a customer email. AI-filled fields show source pills, and a field the person edited is locked.">
+            <div class="m-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="app">Copilot Service workspace</span><span class="crumb">Cases › New case</span></div>
+            <div class="m-body">
+              <div class="m-pane m-mail">
+                <div class="m-label">Incoming email</div>
+                <div class="from"><span class="m-avatar">DK</span><span class="who"><b>Dana Kim · Northwind Traders</b><span>to support@contoso.com · 09:41</span></span></div>
+                <div class="subj">Scanner keeps disconnecting</div>
+                <p>Hi team, our <mark>ProScan 400</mark> at the Seattle warehouse drops its connection every few minutes since yesterday's update.</p>
+                <p>Serial is <mark>PS4-88213</mark>. This is blocking all <mark>outbound orders</mark>. Can someone help urgently?</p>
+              </div>
+              <div class="m-pane">
+                <div class="m-toolbar">
+                  <span class="m-pill" data-anchor="pill"><svg class="spark"><use href="#spark"/></svg>Case Management Agent filled 5 fields</span>
+                  <span class="m-pill plain">Review changes</span>
+                </div>
+                <div class="m-disc" data-anchor="disc"><span>AI-generated content may be incorrect.</span><a href="#trust">See preview terms</a></div>
+                <div class="m-fields">
+                  <div class="m-field ai"><span class="k">Title</span><span class="v m-shimmer">ProScan 400 disconnects after update</span><span class="m-src" data-anchor="src">From email</span></div>
+                  <div class="m-field ai"><span class="k">Customer</span><span class="v">Northwind Traders</span><span class="m-src" data-anchor="src">From email</span></div>
+                  <div class="m-field ai"><span class="k">Product</span><span class="v">ProScan 400</span><span class="m-src">From email</span></div>
+                  <div class="m-field ai"><span class="k">Serial no.</span><span class="v">PS4-88213</span><span class="m-src">Rule: Product defect</span></div>
+                  <div class="m-field locked" data-anchor="lock"><span class="k">Priority</span><span class="v"><svg class="m-ico"><use href="#lock"/></svg>High</span><span class="m-src you">Edited by you</span></div>
+                  <div class="m-field ai"><span class="k">Category</span><span class="v">Product defect</span><span class="m-src">From email</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bv-rings" aria-hidden="true">
+            <span class="ring" data-n="1" data-for="pill"></span>
+            <span class="ring" data-n="2" data-for="disc"></span>
+            <span class="ring" data-n="3" data-for="src"></span>
+            <span class="ring" data-n="4" data-for="lock"></span>
+          </div>
+          <svg class="bv-leaders" aria-hidden="true"></svg>
+        </div>
+        <ol class="bv-notes">
+          <li class="note" data-n="1" data-side="left"><b>One place for agent news</b>Agent messages live in the shared AI toolbar, co-designed with the platform team. Autonomous changes look different from suggestions.</li>
+          <li class="note" data-n="2" data-side="left"><b>A disclaimer you can't lose</b>Legal required it, so it can't be dismissed. "See preview terms" stays too. We caught a build that dropped it.</li>
+          <li class="note" data-n="3" data-side="right"><b>Every value has a source</b>Source pills show where a value came from. Identifying AI-updated fields was a release requirement, and this met it.</li>
+          <li class="note" data-n="4" data-side="right"><b>Human edits win</b>Once a person edits a field, it's locked from later AI updates. The person controls the form; the agent suggests.</li>
+        </ol>
+        <figcaption>Illustration of the agent filling a case from an email. <span class="when-off"><button type="button" class="bv-cta" data-bv-toggle>Turn on Bee vision</button> to see why it looks this way.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="challenge">
+    <div class="wrap">
+      <span class="eyebrow sec-num">01 · The challenge</span>
+      <h2 class="display">Busywork <em>before</em> the real work</h2>
+      <div class="prose">
+        <p>Case management is the core of a support agent's day. Every new case meant reading an email or chat, then copying customer, product and issue details into a long form. My research on case handling time showed this busywork was a big share of the time agents spent on a case.</p>
+      </div>
+      <div class="stats3" style="margin-top:28px">
+        <div class="stat"><b>Typed</b><span>every case title, by hand</span></div>
+        <div class="stat"><b>Hunted</b><span>for the right product, click by click</span></div>
+        <div class="stat"><b>Re-read</b><span>what the customer had already sent</span></div>
+      </div>
+      <div class="prose">
+        <p>In research, people described typing the same information into several fields, again and again.</p>
+        <p>For the business, case handling was one of the biggest opportunities to make support faster and less costly.</p>
+        <p>It was late 2023, and the industry was only starting to build autonomous agents. There were no established patterns for an AI that acts on its own inside a business app, and Case Management Agent would be one of the first in Dynamics 365 Customer Service. It had visibility at the most senior levels of leadership, so every iteration needed to be fast and every detail needed to be right.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="vision">
+    <div class="wrap">
+      <span class="eyebrow sec-num">02 · Vision</span>
+      <h2 class="display">Making the future <em>visible</em></h2>
+      <div class="prose">
+        <p>I proposed turning Case into an <strong>AI-first charter</strong>: instead of agents filling forms, an agent fills them, creates the case and keeps it up to date, and the person reviews.</p>
+        <div class="callout"><span class="eyebrow">Key move · a vision video instead of a spec</span><p>Through daily brainstorms with PM and engineering, I designed the UX for every scenario in an AI-first case vision, from triaging incoming work to filling in the form, in two weeks, reworking it after each leadership review. I then turned the Figma prototypes into a vision video in a day. It was shown at a leadership review in February 2024, landed well with senior leaders, and won support for the work.</p></div>
+        <p>The video did something a spec couldn't: it let everyone see the same future before a line of production code existed, and it set the pace for how fast the team would iterate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="iterations">
+    <div class="wrap">
+      <span class="eyebrow sec-num">03 · Iterations</span>
+      <h2 class="display">Finding the right amount of <em>autonomy</em></h2>
+      <div class="prose">
+        <p>I ran case handling time studies with support teams, and a usability study with a user researcher. They showed where agents lost time and where they needed to stay in control. Agents expected the basics, like the customer's name, to be filled in already instead of searched for.</p>
+        <p>The hardest question was not what the agent could do, but <strong>when it should act on its own</strong>. The design evolved through fast rounds of leadership reviews:</p>
+      </div>
+      <ol class="steps">
+        <li><b>Always-on autonomy</b>The first concept updated the case on every message. It fought with people's edits, hid what AI had changed, and calling a model on every message was costly.</li>
+        <li><b>Autonomy at the right moments</b>Create at handoff, enrich at wrap-up, update on request. Lower compute cost, people stay in charge. I also reworked unclear labels such as "Refresh."</li>
+        <li><b>Respecting human edits</b>Fields a person edited are locked from later AI updates, and a banner lists exactly which fields the agent changed.</li>
+        <li><b>One agent, assistive to autonomous</b>Assisted form fill and autonomous creation merged into a single agent, with one set of admin settings.</li>
+      </ol>
+
+      <figure class="bv-fig side">
+        <div class="mock-wrap">
+          <div class="mock" role="img" aria-label="Illustration: the AI section of the case form, expanded and collapsed. The collapsed state still shows the legal line.">
+            <div class="m-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="app">Case form</span><span class="crumb">AI section states</span></div>
+            <div class="m-states">
+              <div>
+                <div class="m-state-lbl">Expanded</div>
+                <div class="m-section">
+                  <div class="m-section-h"><svg class="m-ico" style="color:var(--m-ai)"><use href="#spark"/></svg>Updated by Case Management Agent<svg class="chev" data-anchor="collapse"><use href="#chevup"/></svg></div>
+                  <div class="m-section-b">
+                    <p>The agent changed 3 fields from the conversation:</p>
+                    <ul><li>Product → ProScan 400</li><li>Category → Product defect</li><li>Serial no. → PS4-88213</li></ul>
+                    <p style="margin-top:8px">AI-generated content may be incorrect.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="m-state-lbl">Collapsed</div>
+                <div class="m-section">
+                  <div class="m-section-h"><svg class="m-ico" style="color:var(--m-ai)"><use href="#spark"/></svg>Updated by Case Management Agent<svg class="chev"><use href="#chev"/></svg></div>
+                  <div class="m-section-b" data-anchor="legal">AI-generated content may be incorrect.</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--m-faint)" data-anchor="nox"><span class="m-x">×</span>No dismiss, yet</div>
+              </div>
+            </div>
+          </div>
+          <div class="bv-rings" aria-hidden="true">
+            <span class="ring" data-n="1" data-for="collapse"></span>
+            <span class="ring" data-n="2" data-for="legal"></span>
+            <span class="ring" data-n="3" data-for="nox"></span>
+          </div>
+          <svg class="bv-leaders" aria-hidden="true"></svg>
+        </div>
+        <ol class="bv-notes">
+          <li class="note" data-n="1" data-side="left"><b>Collapse, not dismiss</b>A senior leader felt the always-visible section looked heavy. Two design reviews later, collapse and expand shipped first.</li>
+          <li class="note" data-n="2" data-side="right"><b>The legal line survives</b>Collapsed or not, "AI-generated content may be incorrect" stays on screen.</li>
+          <li class="note" data-n="3" data-side="right"><b>Dismiss came later</b>Dismissing would have hidden the only record of what AI changed, so it waited until field-level indicators existed.</li>
+        </ol>
+        <figcaption>Illustration of the collapse decision.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <div class="callout decision"><span class="eyebrow">Decision · collapse now, dismiss later</span><p>Letting people dismiss the AI section would have hidden the only record of what AI had changed. I shipped collapse and expand first, kept the legal text visible even when collapsed, and deferred dismissal until field-level AI indicators existed.</p></div>
+        <div class="callout decision"><span class="eyebrow">Decision · keep autonomy, add guardrails</span><p>In January 2025, there was a push to scale back to assisted form fill only. I documented the tradeoff: what we would lose, and the questions it would still leave open. With our legal partners, we agreed on a guardrail model that kept autonomy and met the bar for release: admins opt in per channel and choose the fields, every AI change is in the audit history with old value, new value and time, and the person is notified.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="channels">
+    <div class="wrap">
+      <span class="eyebrow sec-num">04 · Chat and email</span>
+      <h2 class="display">Two channels, <em>one agent</em></h2>
+      <div class="prose">
+        <p>In 2025 I designed autonomous case management for live chat and email together. Each channel had its own natural trigger, but I wanted support agents and admins to learn one model, not two.</p>
+      </div>
+      <div class="channels">
+        <div class="channel"><span class="eyebrow">Trigger · chat accepted</span><h3>Live chat</h3><p>The agent creates the case when a person accepts the chat, but only once there is enough context, so it never makes a low-quality record. At wrap-up it updates the case, or creates it if it didn't exist yet, and posts the conversation summary as a note. "Update from conversation" moved from a temporary banner to the AI toolbar so it survived refreshes and reopened cases.</p></div>
+        <div class="channel"><span class="eyebrow">Trigger · email arrives</span><h3>Email</h3><p>Customers already created cases from email with automatic record creation (ARC), so I didn't make them rebuild it. ARC still creates the case, and the agent fills it in from the email in the background and keeps it current as replies arrive. By default it doesn't overwrite fields that already have values.</p></div>
+      </div>
+
+      <figure class="bv-fig side">
+        <div class="mock-wrap">
+          <div class="mock" role="img" aria-label="Illustration: admin settings for prediction rules, with ordered conditional rules, channel checkboxes, separate create and update switches, and a field description in Use when / Not for format.">
+            <div class="m-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="app">Copilot Service admin center</span><span class="crumb">Case Management Agent › Prediction rules</span></div>
+            <div class="m-rules">
+              <div>
+                <div class="m-card">
+                  <h5>Applies to</h5>
+                  <div class="m-chans" data-anchor="chans"><span class="m-check"><i>✓</i>Live chat</span><span class="m-check"><i>✓</i>Email</span><span class="m-check"><i>✓</i>Voice</span></div>
+                </div>
+                <div class="m-card" data-anchor="rules">
+                  <h5>Rules, in order</h5>
+                  <div class="m-rule"><span class="ord">1</span><span>Always predict <span class="m-tok ai">Title</span> <span class="m-tok ai">Customer</span> <span class="m-tok ai">Category</span></span></div>
+                  <div class="m-rule"><span class="ord">2</span><span>When <span class="m-tok">Category</span> is <span class="m-tok">Product defect</span>, also predict <span class="m-tok ai">Product</span> <span class="m-tok ai">Priority</span> <span class="m-tok ai">Serial no.</span></span></div>
+                  <div class="m-rule"><span class="ord">3</span><span>When <span class="m-tok">Department</span> is <span class="m-tok">Billing</span>, predict <span class="m-tok ai">Invoice</span> (custom entity)</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="m-card" data-anchor="toggles">
+                  <h5>Autonomy</h5>
+                  <div class="m-switch">Create cases<i></i></div>
+                  <div class="m-switch">Update cases<i></i></div>
+                </div>
+                <div class="m-card" data-anchor="desc">
+                  <h5>Field description · Category</h5>
+                  <dl class="m-desc">
+                    <dt>Use when</dt><dd>A device stops working as designed after normal use.</dd>
+                    <dt class="no">Not for</dt><dd>Setup questions or damage in shipping.</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bv-rings" aria-hidden="true">
+            <span class="ring" data-n="1" data-for="chans"></span>
+            <span class="ring" data-n="2" data-for="rules"></span>
+            <span class="ring" data-n="3" data-for="toggles"></span>
+            <span class="ring" data-n="4" data-for="desc"></span>
+          </div>
+          <svg class="bv-leaders" aria-hidden="true"></svg>
+        </div>
+        <ol class="bv-notes">
+          <li class="note" data-n="1" data-side="left"><b>One rule set, every channel</b>Admins set rules once and they apply to conversations and email. One model to learn, not two.</li>
+          <li class="note" data-n="2" data-side="left"><b>Ordered and conditional</b>Rules by department, even for custom entities, were among the options people were most excited about.</li>
+          <li class="note" data-n="3" data-side="right"><b>Opt in, separately</b>Create and update switch on independently, per channel. Part of the January 2025 guardrails agreed with our legal partners.</li>
+          <li class="note" data-n="4" data-side="right"><b>Use when / Not for</b>Field descriptions help the agent tell similar categories apart. They made a clear difference to how accurately the agent filled in a case.</li>
+        </ol>
+        <figcaption>Illustration of the prediction rules admin settings.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <div class="callout decision"><span class="eyebrow">Decision · one set of prediction rules for every channel</span><p>Admins set rules once and they apply to cases from both conversations and email. Rules are ordered and conditional. For example, when the category is "Product defect", also predict product, priority and serial number. Creation and updates can be turned on separately, and the same AI toolbar pill, audit history and feedback show every change in both channels.</p></div>
+        <p>Early customer feedback shaped the next iterations. We prioritized making lookup prediction more reliable, and leaned into the configuration options people were most excited about, like rules by department that could also predict custom entities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="trust">
+    <div class="wrap">
+      <span class="eyebrow sec-num">05 · Trust details</span>
+      <h2 class="display">The details that <em>build trust</em></h2>
+      <div class="prose">
+        <p>People only use AI when they trust what it shows them. I worked closely with legal, content design and accessibility partners, and many of the decisions that mattered most were small ones.</p>
+      </div>
+
+      <figure class="bv-fig side">
+        <div class="mock-wrap">
+          <div class="mock" role="img" aria-label="Illustration: a case form close-up with an AI-generated label, an audit history popover showing old and new values, a locked field, and a notification to the person.">
+            <div class="m-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="app">Case form</span><span class="crumb">Close-up</span></div>
+            <div class="m-trust">
+              <div class="m-fields" style="max-width:420px">
+                <div class="m-field ai"><span class="k">Product</span><span class="v m-shimmer" data-anchor="words">ProScan 400 <span class="m-src" style="margin-left:auto">AI-generated</span></span><span></span></div>
+                <div class="m-field ai"><span class="k">Category</span><span class="v">Product defect</span><span></span></div>
+                <div class="m-field locked"><span class="k">Priority</span><span class="v" data-anchor="lock"><svg class="m-ico"><use href="#lock"/></svg>High <span class="m-src you" style="margin-left:auto">Edited by you</span></span><span></span></div>
+              </div>
+              <div class="m-pop" style="left:18px;top:150px;width:300px" data-anchor="audit">
+                <h6>Audit history · Product</h6>
+                <div class="m-diff"><s>Scanner (generic)</s> → <b>ProScan 400</b></div>
+                <div style="color:var(--m-faint);margin-top:4px">Case Management Agent · today 09:42 · from email</div>
+              </div>
+              <div class="m-toast" style="right:18px;bottom:18px;max-width:260px" data-anchor="toast" role="presentation">
+                <svg class="m-ico" style="color:#C9B8FF;flex:none;margin-top:2px"><use href="#spark"/></svg>
+                <span>Case updated by Case Management Agent<small>3 fields changed. Review in the AI toolbar.</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="bv-rings" aria-hidden="true">
+            <span class="ring" data-n="1" data-for="words"></span>
+            <span class="ring" data-n="2" data-for="lock"></span>
+            <span class="ring" data-n="3" data-for="audit"></span>
+            <span class="ring" data-n="4" data-for="toast"></span>
+            <span class="redline" data-for="audit"><span>old value · new value · time</span></span>
+          </div>
+          <svg class="bv-leaders" aria-hidden="true"></svg>
+        </div>
+        <ol class="bv-notes">
+          <li class="note" data-n="1" data-side="left"><b>Words over shimmer</b>"AI-generated" is written in text. The shimmer is only a secondary cue, so meaning never depends on seeing motion.</li>
+          <li class="note" data-n="2" data-side="left"><b>The form never moves under you</b>Live updates were reviewed for screen reader announcements and focus with accessibility partners.</li>
+          <li class="note" data-n="3" data-side="right"><b>Every change is traceable</b>Audit history keeps the old value, the new value and the time. A guardrail we agreed with our legal partners.</li>
+          <li class="note" data-n="4" data-side="right"><b>The person is told</b>Autonomous changes notify the person working the case, so nothing changes silently.</li>
+        </ol>
+        <figcaption>Illustration of the trust details on a case.</figcaption>
+      </figure>
+
+      <div class="details">
+        <div class="detail"><h3>A disclaimer you can't lose</h3><p>The preview disclaimer is a legal requirement, so it can't be dismissed. When the section collapses, it keeps the line "AI-generated content may be incorrect."</p></div>
+        <div class="detail"><h3>The preview-terms link stays</h3><p>"See preview terms" is required for preview features. We caught a build that had dropped it and fixed it before release.</p></div>
+        <div class="detail"><h3>Words over shimmer</h3><p>Content from AI is labeled "AI-generated" in text. The shimmer animation is only a secondary cue, so the meaning doesn't depend on seeing motion.</p></div>
+        <div class="detail"><h3>Fewer, better disclaimers</h3><p>With content design and legal, we replaced repetitive disclaimers with one clear notice up front. The approach went on to update AI disclaimer guidance across other products.</p></div>
+        <div class="detail"><h3>Every AI change is traceable</h3><p>Field indicators, source pills that show where a value came from, and audit history. Identifying AI-updated fields was a release requirement, and this met it.</p></div>
+        <div class="detail"><h3>Accessible live updates</h3><p>Fields that update while a conversation is live were reviewed for screen reader announcements and focus, so the form never moves under a person's cursor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="system">
+    <div class="wrap">
+      <span class="eyebrow sec-num">06 · One agent system</span>
+      <h2 class="display">One system of agents, not a pile of <em>Copilot icons</em></h2>
+      <div class="prose">
+        <p>Case Management Agent was never going to run alone. Other service agents were being built at the same time, and early on I flagged the need for a shared UX framework across them. Without one, a support agent would see a lot of Copilot icons appearing with different context, different data and different patterns, and that would erode trust in all of them.</p>
+      </div>
+
+      <figure class="bv-fig side">
+        <div class="mock-wrap">
+          <div class="mock" role="img" aria-label="Illustration: before, three separate Copilot surfaces compete on the case; after, one shared AI toolbar lists what each agent did.">
+            <div class="m-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="app">Case form</span><span class="crumb">Before and after the shared patterns</span></div>
+            <div class="m-agents">
+              <div>
+                <div class="m-state-lbl">Before · agents in parallel tracks</div>
+                <div class="m-card" data-anchor="before">
+                  <div class="m-icons"><span class="m-sp">✦</span><span class="m-sp">✦</span><span class="m-sp">✦</span></div>
+                  <p style="font-size:12px;color:var(--m-muted);margin-top:8px">Intent suggests a category. Knowledge suggests an article. Case agent changed 3 fields. Each in its own banner, with its own context.</p>
+                </div>
+              </div>
+              <div>
+                <div class="m-state-lbl">After · one shared AI toolbar</div>
+                <div class="m-card" data-anchor="after">
+                  <div class="m-toolbar" style="margin:0 0 8px"><span class="m-pill"><svg class="spark"><use href="#spark"/></svg>3 agents worked on this case</span></div>
+                  <div class="m-switch" style="border-top:1px solid var(--m-line)">Case Management · updated 3 fields<span class="m-src">Done</span></div>
+                  <div class="m-switch" style="border-top:1px solid var(--m-line)">Customer Intent · category<span class="m-src plain" style="background:var(--m-bg2);color:var(--m-muted)">Suggestion</span></div>
+                  <div class="m-switch" style="border-top:1px solid var(--m-line)">Knowledge · 1 article<span class="m-src plain" style="background:var(--m-bg2);color:var(--m-muted)">Suggestion</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bv-rings" aria-hidden="true">
+            <span class="ring" data-n="1" data-for="before"></span>
+            <span class="ring" data-n="2" data-for="after"></span>
+          </div>
+          <svg class="bv-leaders" aria-hidden="true"></svg>
+        </div>
+        <ol class="bv-notes">
+          <li class="note" data-n="1" data-side="left"><b>The risk I flagged</b>Many Copilot icons with different context and patterns would break trust in all of them.</li>
+          <li class="note" data-n="2" data-side="right"><b>One announcement pattern</b>From the alignment workshop: agents announce work in one place, and autonomous changes look different from suggestions.</li>
+        </ol>
+        <figcaption>Illustration of the shared agent patterns.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <div class="callout"><span class="eyebrow">Key move · a cross-team alignment workshop</span><p>In November 2024 I ran the first design alignment workshop for autonomous agents, with design, PM and responsible AI partners. We walked through a support agent's full day with several agents working at once, using pilot feedback and usability research, and applied the human-AI experience (HAX) and responsible AI guidelines. We came out with shared patterns for how agents announce their work, where people stay in control, and how to stop AI surfaces from competing.</p></div>
+        <ul>
+          <li><strong>Platform co-design:</strong> when an upcoming platform change affected our experience, I raised it early and pushed for joint design with the platform team. Agent messages moved into a shared AI toolbar, with autonomous changes shown differently from suggestions.</li>
+          <li><strong>Agent oversight:</strong> I wrote a one-page proposal on how admins should oversee what agents do, which fed into longer-term planning.</li>
+          <li><strong>Beyond one product:</strong> I shared the same agent patterns with a sister product team, so both products would feel consistent.</li>
+        </ul>
+        <p>Today Case Management Agent ships next to the Customer Intent Agent and the Customer Knowledge Management Agent as one set of autonomous service agents.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="impact">
+    <div class="wrap">
+      <span class="eyebrow sec-num">07 · Impact</span>
+      <h2 class="display">What the hive <em>made</em></h2>
+      <div class="comb" data-comb data-w="220" data-g="10" style="margin-top:36px">
+        <div class="comb-rows">
+          <div class="cell feature"><span class="c-num">Apr 2025</span><span class="c-lbl">public preview</span></div>
+          <div class="cell feature"><span class="c-num">Oct 2025</span><span class="c-lbl">general availability</span></div>
+          <div class="cell metric"><span class="c-num">4</span><span class="c-lbl">channels covered: chat, voice, email and social</span></div>
+        </div>
+      </div>
+      <div class="impact-notes">
+        <div class="prose" style="margin-top:0">
+          <p>Field descriptions, an admin setting that lets businesses explain their own fields to the agent, made a clear difference to how accurately the agent filled in a case. Small settings like this decided whether people trusted the agent's output.</p>
+          <ul>
+            
+            <li>Grew from case creation in chat and email to the full case lifecycle: create, update, resolve, follow up and close.</li>
+            <li>Featured in Satya Nadella's keynote in London, and demoed at Microsoft Ignite 2025, where the agent closed a customer's issue end to end.</li>
+          </ul>
+          <p class="source">Product usage data isn't shared here. Dates and capabilities are from the public Microsoft release plan and Dynamics 365 blog.</p>
+        </div>
+        <div class="quotes2">
+          <div class="qcard"><p>The person controls the form; the agent suggests.</p><cite>The principle we agreed on</cite></div>
+          <div class="qcard"><p>Every AI change traceable. Every human edit respected.</p><cite>Shared with the agent teams building alongside it</cite></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="learned">
+    <div class="wrap">
+      <span class="eyebrow sec-num">08 · What I learned</span>
+      <h2 class="display">Vision gets funding. <em>Alignment ships.</em></h2>
+      <div class="prose">
+        <p>A strong vision gets funding, but it only ships with steady alignment. PMs changed during the project, so I started holding retrospectives and keeping a decision log. When a senior partner raised concerns about the design, the log let us go back to what we had decided and why.</p>
+        <p>In a space with no established patterns, trust comes from the details: a disclaimer that stays, a field that remembers a person edited it, and a change you can trace. Getting those right, and getting every agent to follow them, mattered as much as the vision.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="next" href="../classic/agent-workspace.html">
+      <div><span class="eyebrow">Next cell · classic version</span><h3>A calmer agent workspace, designed in code</h3></div>
+      <span class="btn">Fly over →</span>
+    </a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Surbhi Jain · Surbee is a concept edition. <a href="../classic/case-management-agent.html">See the classic case study</a></span>
+    <span>Designed and built in code with VS Code and GitHub Copilot.</span>
+  </div>
+</footer>
+
+<div class="jar hide" aria-hidden="true" title="Reading progress"><i></i></div>
+
+<script src="surbee.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers config for a static site (no server code).
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "surbhi-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    // Unknown URLs get the nearest 404.html (public/404.html, or
+    // public/bee/404.html under /bee/) with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}

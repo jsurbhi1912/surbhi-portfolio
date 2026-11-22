@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Customer Service admin center · Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain redesigned administration for Dynamics 365 Customer Service, including guided channel setup.">
+  <meta name="theme-color" content="#dfe8f3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="sky-snow">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Surbhi Jain, back to the journey">
+      <svg class="glyph" aria-hidden="true"><use href="#g-summit"/></svg>
+      <span>Surbhi Jain</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a class="pill" href="work.html">Work</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <span class="cs-beam" aria-hidden="true"></span>
+      <svg class="cs-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="art-walker">
+            <path class="w-scarf" pathLength="100" d="M0-27c-8-4-14 3-24 0s-16 4-26 1-14 3-22 1"/>
+            <path class="w-robe" d="M-7.5 0C-6-9-4.5-18-3-26h6c1.5 8 3 17 4.5 26z"/>
+            <path class="w-trim" d="M-6.8-3.4h13.6"/>
+            <path class="w-hood" d="M-4.2-24.5 0-37l4.2 12.5z"/>
+          </g>
+        </defs>
+        <path class="mount" d="M620 300 760 220 850 190 930 150 982 122 1004 108 1026 122 1080 160 1160 196 1260 240 1420 300z"/>
+        <path class="mount-lit" d="M620 300 760 220 850 190 930 150 982 122 1004 108 994 150 966 196 930 240 900 300z"/>
+        <path class="cap" d="M982 122 1004 108 1026 122 1015 125 1006 119 997 126z"/>
+        <path class="dune-3" d="M0 268C180 250 330 238 520 256S820 276 1000 252 1300 232 1460 248 1560 256 1600 252V400H0z"/>
+        <path class="dune-2" d="M0 300C140 276 300 270 430 288S700 312 860 286 1120 262 1300 282 1520 300 1600 290V400H0z"/>
+        <path class="dune-1" d="M0 330C160 300 320 300 470 322S760 350 900 318 1180 290 1330 312 1520 336 1600 318V400H0z"/>
+        <path class="ground" d="M0 372Q800 330 1600 368V400H0z"/>
+        <use class="companion" href="#art-walker" transform="translate(1018 352) scale(1.08)"/>
+        <use class="traveler" href="#art-walker" transform="translate(1056 352) scale(1.2)"/>
+      </svg>
+      <div class="wrap cs-hero-inner">
+        <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+        <p class="chapter"><svg class="glyph" aria-hidden="true"><use href="#g-dawn"/></svg>Case study 06 of 06 · Multiplied</p>
+        <h1>Customer Service admin center</h1>
+        <p class="lede">Setting up Dynamics 365 Customer Service meant working through many complex settings. I owned the admin experience end to end, turned channel setup into one guided flow, and created patterns and planning formats that other teams reused.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-facts">
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Design owner, admin experience</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2021 – 2023</dd></div>
+        <div><dt>Team</dt><dd>PMs, engineering, research</dd></div>
+        <div><dt>Status</dt><dd>Shipped in 2022 GA releases</dd></div>
+      </dl>
+      <p class="privacy-note"><b>A note on confidentiality.</b> The admin center is publicly available, but internal data, people and plans are left out, and visuals are recreated. The focus here is the craft and the thinking, and I'm happy to go deeper in conversation.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="visual v-admin cs-visual reveal"><div class="mock">Illustrative: guided channel setup<small>Recreated wireframe</small></div></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <nav class="cs-nav" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul class="cs-toc">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#channels">Channel setup</a></li>
+          <li><a href="#system">System</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#impact">Outcomes</a></li>
+        </ul>
+      </nav>
+
+      <article class="cs-content">
+        <h2 id="problem">The problem</h2>
+        <p>Admins had to find settings spread across the product and understand how they depended on each other. Setting up a new support channel was slow and easy to get wrong.</p>
+
+        <h2 id="channels">Guided channel setup</h2>
+        <p>In user research, admins asked to create a channel kept clicking "Channel" in the menu, even when "Quick setup" was right in front of them. The product's labels described how it was built, not the job admins came to do.</p>
+        <p>I designed a step-by-step flow that guides admins through everything a channel needs, in the right order.</p>
+        <div class="decision">
+          <b>Key decision: name it for the job</b>
+          <p>In a naming study, most admins picked "guided setup" or "setup wizard", and very few chose "channel builder". Since channels were the only setup type at launch, I argued for <strong>"Guided channel setups"</strong> over the vaguer "Guided setups". I also designed it to grow into an umbrella for other kinds of setup later, without adding more menu items.</p>
+        </div>
+        <div class="big-metrics">
+          <div><b>Job-first</b><span>labels named for what admins came to do, not how the product was built</span></div>
+          <div><b>1</b><span>guided flow for everything a channel needs, in the right order</span></div>
+          <div><b>Reused</b><span>by another team for its own setup, instead of a parallel pattern</span></div>
+        </div>
+        <p>The flow worked so well that another team built their own setup on the same control instead of creating a parallel pattern. I kept reviewing accessibility fixes as it spread. I also designed search across the admin center, working with engineering and the platform team so admins could find any setting.</p>
+        <div class="visual v-admin inline-visual"><div class="mock">Illustrative: channel setup, step by step<small>Recreated wireframes</small></div></div>
+
+        <h2 id="system">Building a system, not just screens</h2>
+        <ul>
+          <li><strong>A design planning format:</strong> I created a design planning format for the admin center, which another team later adopted.</li>
+          <li><strong>Pattern workshops and office hours</strong> so PMs and engineers could design consistent admin experiences on their own.</li>
+          <li><strong>Agent experience profiles:</strong> I enhanced profiles that tailor the agent workspace by role, so large organizations can serve very different teams with just a few profiles.</li>
+          <li><strong>Onboarding:</strong> I broke customer service onboarding into a set of MVPs the team could ship one at a time.</li>
+          <li><strong>A clean handover:</strong> when I moved to the agent space in 2023, I wrote a knowledge transfer plan and an intro to the admin center, so the next designer could pick up the charter without losing the system.</li>
+        </ul>
+
+        <h2 id="research">Pushing for research</h2>
+        <p>When engineering proposed a quick fix that would have hurt the admin experience, I pushed back and made the case for proper research. I did secondary research, talked to people who had worked on onboarding before, and got primary research funded, including unmoderated testing with UserZoom.</p>
+        <p>The direction that emerged had three stages: a <strong>"five-minute wow"</strong> that gets a working contact center fast, then guided setup for the customer's real needs (queues, routing and profiles) with best practices built in, then advanced configuration. The shared goal was simple: help admins set the product up for their own business, quickly.</p>
+
+        <h2 id="impact">Outcomes</h2>
+        <ul>
+          <li>Channel setup went from hunting through scattered settings to one guided flow, named for the job admins came to do.</li>
+          <li>My patterns and design planning format spread to other teams, so the admin center grew more consistent without a designer in every review.</li>
+          <li>My staged onboarding concept, from a five-minute wow to advanced configuration, earned leadership support.</li>
+          <li>A clean handover kept the system intact when I moved on to AI agents.</li>
+        </ul>
+        
+        <p class="source-note">Product metrics and customer details aren't shared here. These outcomes describe the design work itself.</p>
+      </article>
+    </div>
+
+    <nav class="wrap next-cs" aria-label="Next case study">
+      <a class="sky-dawn" href="explaining-why.html">
+        <small><svg class="glyph" aria-hidden="true"><use href="#g-deep"/></svg>Back to the start · Case study 01 of 06</small>
+        <h3>Explaining “why” with AI →</h3>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="index.html">The journey</a></li>
+        <li><a href="work.html">All work</a></li>
+        <li><a href="mailto:jsurbhi111@gmail.com">Write to me</a></li>
+        <li><a href="https://www.linkedin.com/in/jsurbhi111" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p>© 2026 Surbhi Jain · Designed and built in code with VS Code and GitHub Copilot.</p>
+      <p class="tribute">A portfolio concept inspired by <cite>Journey</cite> by thatgamecompany. A fan tribute, not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="g-summit" viewBox="0 0 24 24"><path d="M3 20L12 7l9 13z"/><path d="M12 2.5V5"/><path d="M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/></symbol>
+    <symbol id="g-dawn" viewBox="0 0 24 24"><path d="M3 17.5h18"/><path d="M7 17.5a5 5 0 0 1 10 0"/><path d="M12 6v2.6M5.6 9.6l1.7 1.7M18.4 9.6l-1.7 1.7"/></symbol>
+    <symbol id="g-deep" viewBox="0 0 24 24"><path d="M9 4h6M12 4v3"/><path d="M8 7h8l-1 10H9z"/><circle cx="12" cy="12" r="1.6"/><path d="M10 20h4"/></symbol>
+  </svg>
+
+  <script src="case.js" defer></script>
+</body>
+</html>

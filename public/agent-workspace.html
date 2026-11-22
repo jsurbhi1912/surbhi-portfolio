@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A calmer agent workspace · Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain scoped an AI-first vision for a contact center agent workspace down to a focused first release, and designed it directly in code.">
+  <meta name="theme-color" content="#f5eacf">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="sky-noon">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Surbhi Jain, back to the journey">
+      <svg class="glyph" aria-hidden="true"><use href="#g-summit"/></svg>
+      <span>Surbhi Jain</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a class="pill" href="work.html">Work</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <span class="cs-beam" aria-hidden="true"></span>
+      <svg class="cs-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="art-walker">
+            <path class="w-scarf" pathLength="100" d="M0-27c-8-4-14 3-24 0s-16 4-26 1-14 3-22 1"/>
+            <path class="w-robe" d="M-7.5 0C-6-9-4.5-18-3-26h6c1.5 8 3 17 4.5 26z"/>
+            <path class="w-trim" d="M-6.8-3.4h13.6"/>
+            <path class="w-hood" d="M-4.2-24.5 0-37l4.2 12.5z"/>
+          </g>
+        </defs>
+        <path class="mount" d="M620 300 760 220 850 190 930 150 982 122 1004 108 1026 122 1080 160 1160 196 1260 240 1420 300z"/>
+        <path class="mount-lit" d="M620 300 760 220 850 190 930 150 982 122 1004 108 994 150 966 196 930 240 900 300z"/>
+        <path class="cap" d="M982 122 1004 108 1026 122 1015 125 1006 119 997 126z"/>
+        <path class="dune-3" d="M0 268C180 250 330 238 520 256S820 276 1000 252 1300 232 1460 248 1560 256 1600 252V400H0z"/>
+        <path class="dune-2" d="M0 300C140 276 300 270 430 288S700 312 860 286 1120 262 1300 282 1520 300 1600 290V400H0z"/>
+        <path class="dune-1" d="M0 330C160 300 320 300 470 322S760 350 900 318 1180 290 1330 312 1520 336 1600 318V400H0z"/>
+        <path class="ground" d="M0 372Q800 330 1600 368V400H0z"/>
+        <use class="companion" href="#art-walker" transform="translate(922 352) scale(1.08)"/>
+        <use class="traveler" href="#art-walker" transform="translate(960 352) scale(1.2)"/>
+      </svg>
+      <div class="wrap cs-hero-inner">
+        <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+        <p class="chapter"><svg class="glyph" aria-hidden="true"><use href="#g-wave"/></svg>Case study 03 of 06 · Designed in code</p>
+        <h1>A calmer agent workspace, designed in code</h1>
+        <p class="lede">A lighter workspace for contact center agents. I joined while it was already being built, scoped an ambitious AI-first vision down to a first release the team could deliver, and designed it directly in code, side by side with engineering.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-facts">
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Design owner</dd></div>
+        <div><dt>Timeline</dt><dd>2025 – 2026</dd></div>
+        <div><dt>Team</dt><dd>PM, engineering, partner designers and design leadership</dd></div>
+        <div><dt>Status</dt><dd>Details generalized</dd></div>
+      </dl>
+      <p class="privacy-note"><b>A note on confidentiality.</b> Product names, data, people and visuals are generalized or recreated. The focus here is the craft and the thinking, and I'm happy to go deeper in conversation.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="visual v-csr cs-visual reveal"><div class="mock">Illustrative: a work inbox ordered by urgency<small>Recreated wireframe</small></div></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <nav class="cs-nav" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul class="cs-toc">
+          <li><a href="#context">Context</a></li>
+          <li><a href="#scope">Scoping</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#code">Designing in code</a></li>
+          <li><a href="#impact">Outcomes</a></li>
+        </ul>
+      </nav>
+
+      <article class="cs-content">
+        <h2 id="context">Context</h2>
+        <p>Agents in busy contact centers juggle chats, calls and cases under strict service-level agreements (SLAs). Every second between a customer reaching out and an agent accepting the conversation counts. Over time, agent workspaces tend to collect panels, tabs and alerts until the essentials get lost. This one needed to get out of the way: quicker to act in, calmer to look at, and easy to embed in the tools customers already use.</p>
+        <p>When I joined, the build was already in progress and an early prototype existed. The team needed a clear design direction without slowing down the build.</p>
+        <p>I reframed the goal from "make it lighter" to <strong>reduce cognitive overhead, not features</strong>: fewer decisions, mode switches and clicks, with AI doing more of the background work.</p>
+
+        <h2>Design principles</h2>
+        <p>I wrote five principles that the whole squad used to make decisions:</p>
+        <ol>
+          <li><strong>Design for attention, not features.</strong></li>
+          <li><strong>Conversation first;</strong> everything else supports it.</li>
+          <li><strong>Progressive disclosure</strong> by intent.</li>
+          <li><strong>One strong signal</strong> over several competing ones.</li>
+          <li><strong>AI assists, humans decide.</strong></li>
+        </ol>
+        <p>To keep the screen calm, I set a simple limit: at most about 3 main visual zones and 5 main actions on screen. Secondary tools collapse, and anything that takes up permanent space has to earn it.</p>
+
+        <h2 id="scope">Scoping the vision to a v1</h2>
+        <p>I started with an AI-first vision for the whole agent workflow. It was the right long-term direction, but too much for the first release.</p>
+        <div class="decision">
+          <b>Key decision: ship the core, stage the AI</b>
+          <p>I had designed deeper AI help through consult, transfer and wrap-up, but the backend work behind it put the first milestone at risk. I scoped v1 to what agents needed most and staged the full AI design for later, so the team could deliver without losing the vision.</p>
+        </div>
+        <div class="decision">
+          <b>Key decision: AI proactive by default, with the human in control</b>
+          <p>I explored replacing the static Contact, Case and Timeline tabs with an adaptive AI feed. Customer records couldn't disappear before AI had earned agents' trust, so we chose a hybrid: AI surfaces context and next steps first, and agents can always expand, check and override it.</p>
+        </div>
+
+        <h2 id="design">What I designed</h2>
+        <ul>
+          <li><strong>SLA-prioritized inbox:</strong> work is ordered by urgency, so agents always know what to pick up next. It handles several conversations at once, with filtering, sorting and a minimized state.</li>
+          <li><strong>Incoming notification</strong>, redesigned together with the inbox so accepting work takes one step.</li>
+          <li><strong>Conversation and composer:</strong> messaging, attachments, quick replies and in-context controls.</li>
+          <li><strong>Voice, consult, transfer and wrap-up</strong> as AI-assisted workflows, so common call tasks take fewer steps.</li>
+          <li><strong>An AI assistant</strong> that knows the current conversation, with summaries and grounded knowledge answers, plus a separate thread for questions that aren't about this customer.</li>
+          <li><strong>Responsive, embeddable layout</strong>, shaped by the needs of teams who run the workspace inside their own tools.</li>
+        </ul>
+        <div class="visual v-csr inline-visual"><div class="mock">Illustrative: a voice call with consult, transfer and wrap-up<small>Recreated wireframe</small></div></div>
+
+        <h2 id="code">Designing in code</h2>
+        <p>I compared Lovable, Figma Make, and VS Code with Git, and chose <strong>VS Code with Git and GitHub Copilot</strong>. Engineers could work from the same code, and prototypes behaved like the real product.</p>
+        <ul>
+          <li>Set up a shared design workspace with design principles and Copilot project skills.</li>
+          <li>Wrote a Git checklist so designers could work safely in the repo.</li>
+          <li>Untangled a repo problem that had blocked the team's access, and turned the fix into safer habits for everyone.</li>
+        </ul>
+        <p>Because design and engineering worked from the same code, design decisions arrived as working software that engineers could build on, and partner designers picked up the new workflow quickly.</p>
+        
+
+        <h2 id="impact">Outcomes</h2>
+        <div class="big-metrics">
+          <div><b>5</b><span>design principles the whole squad used to make decisions</span></div>
+          <div><b>3 / 5</b><span>main zones and actions: the screen budget that kept the layout calm</span></div>
+          <div><b>1</b><span>shared codebase for design and engineering</span></div>
+        </div>
+        <ul>
+          <li>Speed turned out to be as much a design problem as an engineering one. Fewer steps to accept work, and a calmer layout, made the whole workspace feel faster.</li>
+          <li>Scoping to a focused v1 kept the build on track without giving up the long-term AI vision.</li>
+          <li>In usability testing, agents singled out the clean, uncluttered layout and the assistance that adapts to their intent.</li>
+          <li>The design-in-code workflow became the basis for a hands-on AI-native design workshop I co-hosted.</li>
+        </ul>
+        
+        <p class="source-note">Product metrics, customers and release plans aren't shared here. These outcomes describe the design work itself.</p>
+
+        <h2>What I learned</h2>
+        <p>I took on three workstreams at once during this period. It taught me to say no explicitly and agree on scope with the PM at kickoff, so the most important work gets full attention.</p>
+      </article>
+    </div>
+
+    <nav class="wrap next-cs" aria-label="Next case study">
+      <a class="sky-sunset" href="simulation-agent.html">
+        <small><svg class="glyph" aria-hidden="true"><use href="#g-chirp"/></svg>Continue the journey · Case study 04 of 06</small>
+        <h3>Testing with simulated customers →</h3>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="index.html">The journey</a></li>
+        <li><a href="work.html">All work</a></li>
+        <li><a href="mailto:jsurbhi111@gmail.com">Write to me</a></li>
+        <li><a href="https://www.linkedin.com/in/jsurbhi111" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p>© 2026 Surbhi Jain · Designed and built in code with VS Code and GitHub Copilot.</p>
+      <p class="tribute">A portfolio concept inspired by <cite>Journey</cite> by thatgamecompany. A fan tribute, not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="g-summit" viewBox="0 0 24 24"><path d="M3 20L12 7l9 13z"/><path d="M12 2.5V5"/><path d="M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><path d="M3 14.5c3 0 3-5 6-5s3 5 6 5 3-5 6-5"/><path d="M5 18.5h14"/></symbol>
+    <symbol id="g-chirp" viewBox="0 0 24 24"><path d="M12 6.5l3.6 5.5-3.6 5.5-3.6-5.5z"/><path d="M5.2 8.6a7.6 7.6 0 0 0 0 6.8M18.8 8.6a7.6 7.6 0 0 1 0 6.8"/></symbol>
+  </svg>
+
+  <script src="case.js" defer></script>
+</body>
+</html>

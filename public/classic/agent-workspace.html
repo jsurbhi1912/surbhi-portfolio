@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  <title>A calmer agent workspace — Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain scoped an AI-first vision for a contact center agent workspace down to a focused first release, and designed it directly in code.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="logo" href="index.html">Surbhi Jain<span>.</span></a>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li class="hide-sm"><a href="index.html#approach">Approach</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">← All work</a>
+      <h1>A calmer agent workspace, designed in code</h1>
+      <p class="lede">A lighter, faster workspace for contact center agents. I joined while it was already being built, scoped an ambitious AI-first vision down to a v1 we could ship, and designed it directly in code, side by side with engineering.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Design owner</dd></div>
+        <div><dt>Timeline</dt><dd>Nov 2025 – May 2026</dd></div>
+        <div><dt>Team</dt><dd>PM, engineering, a principal designer and a design manager</dd></div>
+        <div><dt>Status</dt><dd>Details generalized</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="visual v-csr cs-visual reveal"><div class="mock">SLA-prioritized inbox<small>Work inbox ordered by urgency</small></div></div>
+  </div>
+
+  <div class="wrap cs-body">
+    <ul class="cs-toc">
+      <li><a href="#context">Context</a></li>
+      <li><a href="#scope">Scoping</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#code">Designing in code</a></li>
+      <li><a href="#impact">Impact</a></li>
+    </ul>
+
+    <article class="cs-content">
+      <h2 id="context">Context</h2>
+      <p>Agents in busy contact centers juggle chats, calls and cases under strict service-level agreements (SLAs). Every second between a customer reaching out and an agent accepting the conversation counts. Over time, agent workspaces tend to collect panels, tabs and alerts until the essentials get lost. This one needed to get out of the way: quicker to act in, calmer to look at, and easy to embed in the tools customers already use.</p>
+      <p>When I joined, the build was already in progress and an early prototype existed in Figma Make. The team needed a clear design direction without slowing down the build.</p>
+      <p>I reframed the goal from "make it lighter" to <strong>reduce cognitive overhead, not features</strong>: fewer decisions, mode switches and clicks, with AI doing more of the background work.</p>
+
+      <h2>Design principles</h2>
+      <p>I wrote five principles that the whole squad used to make decisions:</p>
+      <ol>
+        <li><strong>Design for attention, not features.</strong></li>
+        <li><strong>Conversation first;</strong> everything else supports it.</li>
+        <li><strong>Progressive disclosure</strong> by intent.</li>
+        <li><strong>One strong signal</strong> over several competing ones.</li>
+        <li><strong>AI assists, humans decide.</strong></li>
+      </ol>
+      <p>To keep the screen calm, I set a simple limit: at most about 3 main visual zones and 5 main actions on screen. Secondary tools collapse, and anything that takes up permanent space has to earn it.</p>
+
+      <h2 id="scope">Scoping the vision to a v1</h2>
+      <p>I started with an AI-first vision for the whole agent workflow. It was the right long-term direction, but too much for the first release.</p>
+      <div class="decision">
+        <b>Key decision: ship the core, stage the AI</b>
+        
+        
+        <p>I had designed deeper AI help through consult, transfer and wrap-up, but the backend work behind it put the first milestone at risk. I scoped v1 to what agents needed most and staged the full AI design for later, so the team could deliver without losing the vision.</p>
+        
+      </div>
+      <div class="decision">
+        <b>Key decision: AI proactive by default, with the human in control</b>
+        <p>I explored replacing the static Contact, Case and Timeline tabs with an adaptive AI feed. Customer records couldn't disappear before AI had earned agents' trust, so we chose a hybrid: AI surfaces context and next steps first, and agents can always expand, check and override it.</p>
+      </div>
+
+      <h2 id="design">What I designed</h2>
+      <ul>
+        <li><strong>SLA-prioritized inbox:</strong> work is ordered by urgency, so agents always know what to pick up next. It handles several conversations at once, with filtering, sorting and a minimized state.</li>
+        <li><strong>Incoming notification</strong>, redesigned together with the inbox so accepting work takes one step.</li>
+        <li><strong>Conversation and composer:</strong> messaging, attachments, quick replies and in-context controls.</li>
+        <li><strong>Voice, consult, transfer and wrap-up</strong> as AI-assisted workflows, so common call tasks take fewer steps.</li>
+        <li><strong>An AI assistant</strong> that knows the current conversation, with summaries and grounded knowledge answers, plus a separate global thread.</li>
+        <li><strong>Responsive, embeddable layout</strong>, shaped by customers who run the workspace inside their own tools.</li>
+      </ul>
+      <div class="visual v-csr inline-visual"><div class="mock">Voice call: consult, transfer and wrap-up<small>AI-assisted call workflows</small></div></div>
+
+      <h2 id="code">Designing in code</h2>
+      <p>I compared Lovable, Figma Make, and VS Code with Git, and chose <strong>VS Code with Git and GitHub Copilot</strong>. Engineers could work from the same code, and prototypes behaved like the real product.</p>
+      <ul>
+        <li>Set up a shared design workspace with design principles and Copilot project skills.</li>
+        <li>Wrote a Git checklist so designers could work safely in the repo.</li>
+        <li>Fixed a force-push problem that had broken the team's access to the design repo.</li>
+      </ul>
+      
+      
+      <p>Because design and engineering worked from the same code, design decisions arrived as working software that engineers could build on, and partner designers picked up the new workflow quickly.</p>
+      
+
+      <h2 id="impact">Impact</h2>
+      <div class="big-metrics">
+        
+        
+        <div><b>5</b><span>design principles the whole squad used to make decisions</span></div>
+        <div><b>3 / 5</b><span>main zones and actions: the screen budget that kept the layout calm</span></div>
+        <div><b>1</b><span>shared codebase for design and engineering</span></div>
+        
+      </div>
+      <ul>
+        
+        
+        <li>Speed turned out to be as much a design problem as an engineering one. Fewer steps to accept work, and a calmer layout, made the whole workspace feel faster.</li>
+        <li>Scoping to a focused v1 kept the build on track without giving up the long-term AI vision.</li>
+        
+        <li>In a later usability study with enterprise customers, agents singled out the clean, uncluttered layout and the intent-based assistance.</li>
+        <li>The workflow became the basis for a hands-on AI-native design workshop I co-hosted, with 220+ participants.</li>
+      </ul>
+      
+      
+      <p class="source-note">Product metrics, customers and release plans aren't shared here. These outcomes describe the design work itself.</p>
+      
+
+      <h2>What I learned</h2>
+      <p>I took on three workstreams at once during this period. It taught me to say no explicitly and agree on scope with the PM at kickoff, so the most important work gets full attention.</p>
+    </article>
+  </div>
+
+  <div class="wrap next-cs">
+    <a href="simulation-agent.html"><small>Next case study</small><h3>Testing with simulated customers →</h3></a>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Surbhi Jain</span>
+      <span>Designed and built in code with VS Code and GitHub Copilot.</span>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

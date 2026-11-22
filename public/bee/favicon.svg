@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 2 58 17v30L32 62 6 47V17Z" fill="#14110C"/>
+  <path d="M32 6 54.5 19v26L32 58 9.5 45V19Z" fill="#FFB938"/>
+  <ellipse cx="23" cy="22" rx="8" ry="5.5" fill="#F3E9D6" opacity=".9" transform="rotate(-25 23 22)"/>
+  <ellipse cx="41" cy="22" rx="8" ry="5.5" fill="#F3E9D6" opacity=".9" transform="rotate(25 41 22)"/>
+  <clipPath id="b"><ellipse cx="32" cy="37" rx="10" ry="13"/></clipPath>
+  <ellipse cx="32" cy="37" rx="10" ry="13" fill="#FFB938" stroke="#14110C" stroke-width="2.5"/>
+  <g clip-path="url(#b)" fill="#14110C"><rect x="20" y="32" width="24" height="4"/><rect x="20" y="40" width="24" height="4"/></g>
+</svg>

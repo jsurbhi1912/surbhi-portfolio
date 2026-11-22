@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Testing with simulated customers · Surbhi Jain</title>
+  <meta name="description" content="How Surbhi Jain designed a zero-to-one AI experience that lets contact center admins test changes with simulated customers before going live.">
+  <meta name="theme-color" content="#f3d8d0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body class="sky-sunset">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Surbhi Jain, back to the journey">
+      <svg class="glyph" aria-hidden="true"><use href="#g-summit"/></svg>
+      <span>Surbhi Jain</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a class="pill" href="work.html">Work</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <span class="cs-beam" aria-hidden="true"></span>
+      <svg class="cs-art" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="art-walker">
+            <path class="w-scarf" pathLength="100" d="M0-27c-8-4-14 3-24 0s-16 4-26 1-14 3-22 1"/>
+            <path class="w-robe" d="M-7.5 0C-6-9-4.5-18-3-26h6c1.5 8 3 17 4.5 26z"/>
+            <path class="w-trim" d="M-6.8-3.4h13.6"/>
+            <path class="w-hood" d="M-4.2-24.5 0-37l4.2 12.5z"/>
+          </g>
+        </defs>
+        <path class="mount" d="M620 300 760 220 850 190 930 150 982 122 1004 108 1026 122 1080 160 1160 196 1260 240 1420 300z"/>
+        <path class="mount-lit" d="M620 300 760 220 850 190 930 150 982 122 1004 108 994 150 966 196 930 240 900 300z"/>
+        <path class="cap" d="M982 122 1004 108 1026 122 1015 125 1006 119 997 126z"/>
+        <path class="dune-3" d="M0 268C180 250 330 238 520 256S820 276 1000 252 1300 232 1460 248 1560 256 1600 252V400H0z"/>
+        <path class="dune-2" d="M0 300C140 276 300 270 430 288S700 312 860 286 1120 262 1300 282 1520 300 1600 290V400H0z"/>
+        <path class="dune-1" d="M0 330C160 300 320 300 470 322S760 350 900 318 1180 290 1330 312 1520 336 1600 318V400H0z"/>
+        <path class="ground" d="M0 372Q800 330 1600 368V400H0z"/>
+        <use class="companion" href="#art-walker" transform="translate(954 352) scale(1.08)"/>
+        <use class="traveler" href="#art-walker" transform="translate(992 352) scale(1.2)"/>
+      </svg>
+      <div class="wrap cs-hero-inner">
+        <a class="back" href="work.html"><span aria-hidden="true">←</span> All work</a>
+        <p class="chapter"><svg class="glyph" aria-hidden="true"><use href="#g-chirp"/></svg>Case study 04 of 06 · 0 → 1</p>
+        <h1>Testing with simulated customers before going live</h1>
+        <p class="lede">Contact centers were deploying AI agents and new workflows with little way to test them first. I designed a zero-to-one experience where AI-generated customers run conversations and calls against a setup before it ever reaches real people.</p>
+      </div>
+    </header>
+
+    <div class="wrap cs-facts">
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Design owner</dd></div>
+        <div><dt>Timeline</dt><dd>2025 – 2026</dd></div>
+        <div><dt>Team</dt><dd>PM, engineering, research, partner agent teams</dd></div>
+        <div><dt>Status</dt><dd>Details generalized</dd></div>
+      </dl>
+      <p class="privacy-note"><b>A note on confidentiality.</b> Product names, data, people and visuals are generalized or recreated. The focus here is the craft and the thinking, and I'm happy to go deeper in conversation.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="visual v-sim cs-visual reveal"><div class="mock">Illustrative: setting up and running a simulation<small>Recreated concept sketch</small></div></div>
+    </div>
+
+    <div class="wrap cs-body">
+      <nav class="cs-nav" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ul class="cs-toc">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#zero">Zero to one</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#patterns">Patterns</a></li>
+          <li><a href="#impact">Outcomes</a></li>
+        </ul>
+      </nav>
+
+      <article class="cs-content">
+        <h2 id="problem">The problem</h2>
+        <p>Contact center admins constantly change routing, workflows and AI agents, with no reliable way to predict the effect before production. Testing was manual, slow and resource-heavy, and test environments still missed problems that later showed up with real customers.</p>
+        <p>The idea: let admins describe what they want to test in natural language, then use AI-generated customers to run functional and load simulations before going live.</p>
+
+        <h2 id="zero">From zero to one</h2>
+        <p>There was no existing product to build on. I defined the experience from scratch: how admins set up simulated customers and scenarios, run simulations and calls, and understand the results.</p>
+        <ul>
+          <li>Presented early concepts to engineering and product leaders, and refined them through leadership reviews.</li>
+          <li>Aligned the experience with other agent teams, so admins get one consistent way to work with agents.</li>
+        </ul>
+        <div class="visual v-sim inline-visual"><div class="mock">Illustrative: scenario setup and simulated customer personas<small>Recreated concept sketch</small></div></div>
+
+        <p>My guiding principle was to make the AI <strong>understandable and controllable</strong>, not just conversational:</p>
+        <div class="decision">
+          <b>Show progress on the canvas, not in a chat log</b>
+          <p>Long reasoning threads get hard to follow on complex jobs, so simulation progress is shown visually, with the current step, what's next and an estimated time.</p>
+        </div>
+        <div class="decision">
+          <b>Show the cost before running</b>
+          <p>Simulations use real compute, so admins see and confirm what a run will cost before starting it, instead of being surprised afterwards.</p>
+        </div>
+        <ul>
+          <li><strong>Clear choice of functional or load testing</strong>, each with matching sample prompts and saved, pinned profiles to reuse.</li>
+          <li><strong>Day-zero guidance</strong> on what the agent can and can't simulate.</li>
+          <li><strong>Reports</strong> with pass/fail, average call time and sentiment up front, linked to each conversation transcript.</li>
+          <li><strong>Accessibility in the spec:</strong> focus order, keyboard behavior, screen reader announcements and landmarks.</li>
+        </ul>
+
+        <h2 id="research">Learning from users</h2>
+        <p>With our researchers, I ran a concept study with CRM admins from medium and large organizations across several countries, who used a mix of CRM platforms and in-house systems.</p>
+        <div class="big-metrics">
+          <div><b>#1</b><span>use case: regression testing before deploying</span></div>
+          <div><b>Delighter</b><span>load testing, usually handed to another team</span></div>
+          <div><b>Trust</b><span>the main barrier: integration effort, clear pricing and proof of real-world accuracy</span></div>
+        </div>
+        <p>Natural-language setup felt familiar, the visual progress tested well, and the reports exceeded expectations. Admins were openly excited, and the level of detail gave them confidence. The remaining barriers were about trust: integration effort, clear pricing, and proof that simulations match real-world results. Those shaped the next round of design work.</p>
+        
+
+        <h2 id="patterns">Patterns that scale</h2>
+        <p>Many interactions here, such as checking a prompt, asking a clarifying question, or waiting while the AI works, appear in every agent. I turned them into shared patterns through the agentic patterns v-team I founded, so other agent experiences could reuse them instead of reinventing them.</p>
+
+        <h2 id="impact">Outcomes</h2>
+        
+        <ul>
+          
+          <li>Defined the end-to-end experience from a blank page: set up, run, follow progress and review results, all in one consistent model.</li>
+          <li>Research reframed the story around the need admins ranked first, regression testing before a change goes live, with load testing as the delighter.</li>
+          <li>Made the AI understandable and controllable: visible progress, cost shown up front, and reports linked to every transcript.</li>
+          <li>The interaction patterns became shared building blocks for other agent experiences.</li>
+        </ul>
+        
+        <p class="source-note">Product metrics, customers and release plans aren't shared here. These outcomes describe the design work itself.</p>
+
+        <h2>Same thinking, applied to assignment</h2>
+        <p>At the same time, I designed an admin experience for <strong>AI-powered assignment</strong>, which matches each customer to the right expert. Admins describe the outcome they want in natural language, and the design turns it into rules they can inspect: a preview of how the prompt was understood, side-by-side attribute mapping, and diagnostics that show predicted experts and the assignment trace before publishing.</p>
+      </article>
+    </div>
+
+    <nav class="wrap next-cs" aria-label="Next case study">
+      <a class="sky-dusk" href="design-in-code.html">
+        <small><svg class="glyph" aria-hidden="true"><use href="#g-craft"/></svg>Continue the journey · Case study 05 of 06</small>
+        <h3>Designing in code, and agentic patterns →</h3>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="index.html">The journey</a></li>
+        <li><a href="work.html">All work</a></li>
+        <li><a href="mailto:jsurbhi111@gmail.com">Write to me</a></li>
+        <li><a href="https://www.linkedin.com/in/jsurbhi111" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p>© 2026 Surbhi Jain · Designed and built in code with VS Code and GitHub Copilot.</p>
+      <p class="tribute">A portfolio concept inspired by <cite>Journey</cite> by thatgamecompany. A fan tribute, not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="g-summit" viewBox="0 0 24 24"><path d="M3 20L12 7l9 13z"/><path d="M12 2.5V5"/><path d="M9.4 10.8l1.3 1.2 1.3-1.2 1.3 1.2 1.3-1.2"/></symbol>
+    <symbol id="g-chirp" viewBox="0 0 24 24"><path d="M12 6.5l3.6 5.5-3.6 5.5-3.6-5.5z"/><path d="M5.2 8.6a7.6 7.6 0 0 0 0 6.8M18.8 8.6a7.6 7.6 0 0 1 0 6.8"/></symbol>
+    <symbol id="g-craft" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.4 6l-2.8 12"/></symbol>
+  </svg>
+
+  <script src="case.js" defer></script>
+</body>
+</html>
