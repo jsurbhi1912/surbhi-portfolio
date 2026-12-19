@@ -5,8 +5,8 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
-    // Unknown URLs get the nearest 404.html (public/404.html, or
-    // public/bee/404.html under /bee/) with a real 404 status.
+    // Unknown URLs get public/404.html with a real 404 status.
+    // public/_redirects sends old /classic/ and /bee/ links to the site.
     "not_found_handling": "404-page"
   }
 }

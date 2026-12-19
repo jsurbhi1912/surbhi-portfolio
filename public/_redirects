@@ -1,0 +1,11 @@
+# Redirects for Cloudflare Workers static assets. Cloudflare reads this file at
+# deploy time; it is never served to visitors.
+
+# /classic/ and /bee/ were retired in December 2026. Old links land on the same
+# page of the current site, or on the homepage.
+/classic / 301
+/classic/ / 301
+/classic/* /:splat 301
+/bee / 301
+/bee/ / 301
+/bee/* /:splat 301
